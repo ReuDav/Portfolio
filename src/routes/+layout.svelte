@@ -4,8 +4,19 @@
 	import '../app.css';
 	import { inject } from '@vercel/analytics';
 
-	// Paraméterek és .env nélkül – a Vercel automatikusan intézi
-	inject();
+	// Az analytics szkriptet csak a Vercelről kiszolgált oldalakon töltjük be
+	// (helyi preview-ban nincs /_vercel/insights, ami 404-et és konzolhibát adna).
+	if (typeof window !== 'undefined') {
+		const host = window.location.hostname;
+
+		if (
+			host.endsWith('.vercel.app') ||
+			host === 'legyelinformatikus.hu' ||
+			host === 'www.legyelinformatikus.hu'
+		) {
+			inject();
+		}
+	}
 
 	/** @type {{children?: import('svelte').Snippet}} */
 	let { children } = $props();
@@ -19,6 +30,7 @@
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
+	<link rel="preconnect" href="https://api.legyelinformatikus.hu" />
 </svelte:head>
 
 <div class="flex min-h-screen flex-col bg-slate-900 font-sans text-slate-200 antialiased">

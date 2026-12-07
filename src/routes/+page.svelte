@@ -18,7 +18,7 @@
 			Informatika
 		</span>
 
-		<h1 class="text-[clamp(1.5rem,3.6vw,2.75rem)] font-extrabold leading-tight text-white">
+		<h1 class="text-2xl font-extrabold leading-tight text-white sm:text-3xl lg:text-4xl">
 			Üdvözöllek a Legyél Informatikus weboldalán! :)
 		</h1>
 

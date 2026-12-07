@@ -1,1 +1,8 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+
+@layer base {
+	/* A görgetősáv megjelenése ne változtassa meg az oldal szélességét (CLS). */
+	html {
+		scrollbar-gutter: stable;
+	}
+}
