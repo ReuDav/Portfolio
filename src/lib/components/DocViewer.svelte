@@ -1,138 +1,154 @@
 <script>
-	/**
-	 * @typedef {{
-	 *   id: string,
-	 *   title: string,
-	 *   subtitle: string,
-	 *   type?: 'PDF' | 'PPT',
-	 *   fileName: string,
-	 *   path: string
-	 * }} DocumentItem
-	 */
-
-	/** @type {{ badge: string, title: string, subtitle: string, documents: DocumentItem[] }} */
-	let { badge, title, subtitle, documents = [] } = $props();
+	/** @type {{ documents?: any[] }} */
+	let { documents = [] } = $props();
 
 	/** @type {string | null} */
-	let selectedId = $state(null);
+	let selectedSlug = $state(null);
 
-	let selectedDoc = $derived(
-			documents.find((d) => d.id === selectedId) || documents[0] || null
+	const selected = $derived(
+		documents.find((doc) => doc.slug === selectedSlug) ?? documents[0] ?? null
 	);
 
 	/**
-	 * Szegmensenként kódolja az útvonalat az ékezetek és szóközök biztonságos kezeléséhez
-	 * @param {string} rawPath
+	 * A megjelenített fájltípus rövid jelölése.
+	 * @param {any} doc
 	 * @returns {string}
 	 */
-	function formatUrl(rawPath) {
-		if (!rawPath) return '';
-		return rawPath
-				.split('/')
-				.map((segment) => encodeURIComponent(segment))
-				.join('/');
+	function fileType(doc) {
+		const type = String(doc?.type ?? '').toLowerCase();
+		const name = String(doc?.fileName ?? '').toLowerCase();
+
+		if (type.includes('ppt') || name.endsWith('.pptx') || name.endsWith('.ppt')) {
+			return 'PPT';
+		}
+
+		if (type.includes('doc') || name.endsWith('.docx')) {
+			return 'DOC';
+		}
+
+		return 'PDF';
 	}
 
-	let currentUrl = $derived(selectedDoc ? formatUrl(selectedDoc.path) : '');
+	/**
+	 * Csak a PDF jeleníthető meg beágyazva.
+	 * @param {any} doc
+	 * @returns {boolean}
+	 */
+	function isEmbeddable(doc) {
+		return fileType(doc) === 'PDF';
+	}
 </script>
 
-<div class="flex flex-col gap-8">
-	<!-- FEJLÉC -->
-	<div class="border-b border-slate-700 pb-6">
-		<span class="inline-block bg-slate-800 text-slate-300 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider mb-2 border border-slate-700">
-			{badge}
-		</span>
-		<h1 class="text-3xl font-extrabold text-white sm:text-4xl">{title}</h1>
-		<p class="text-slate-400 mt-2 text-base">{subtitle}</p>
+{#if documents.length === 0}
+	<div class="rounded-xl border border-slate-700 bg-slate-800/60 p-6 text-center text-slate-400 sm:p-8">
+		Hamarosan érkeznek a tananyagok…
 	</div>
+{:else}
+	<div class="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-12 lg:items-start">
+		<!-- DOKUMENTUMLISTA -->
+		<section class="min-w-0 lg:col-span-5">
+			<h2 class="mb-3 text-base font-semibold text-slate-200 sm:text-lg">
+				Elérhető tananyagok ({documents.length})
+			</h2>
 
-	{#if documents.length === 0}
-		<div class="bg-slate-800/60 border border-slate-700 rounded-xl p-8 text-center text-slate-400">
-			Hamarosan érkeznek a tananyagok...
-		</div>
-	{:else}
-		<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-			<!-- DOKUMENTUMLISTA -->
-			<div class="lg:col-span-5 space-y-4">
-				<h2 class="text-lg font-semibold text-slate-200">Elérhető tananyagok ({documents.length})</h2>
+			<ul class="flex flex-col gap-3">
+				{#each documents as doc (doc.slug)}
+					{@const isSelected = selected?.slug === doc.slug}
 
-				<div class="flex flex-col gap-3">
-					{#each documents as doc}
-						{@const docUrl = formatUrl(doc.path)}
-						{@const isSelected = selectedDoc?.id === doc.id}
-						{@const isPdf = doc.type !== 'PPT'}
-
-						<div class="bg-slate-800 border rounded-xl p-5 flex flex-col justify-between gap-4 transition-all {isSelected ? 'border-slate-500 bg-slate-800/90 shadow-md ring-1 ring-slate-500' : 'border-slate-700 hover:border-slate-600'}">
-							<div>
-								<div class="flex items-center gap-2 mb-2">
-									<span class="text-[10px] font-bold px-2 py-0.5 rounded text-white {isPdf ? 'bg-red-600' : 'bg-amber-600'}">
-										{doc.type || 'PDF'}
-									</span>
-									<h3 class="font-medium text-slate-100 text-base leading-snug">{doc.title}</h3>
-								</div>
-								<p class="text-xs text-slate-400 leading-relaxed">{doc.subtitle}</p>
-							</div>
-
-							<div class="flex gap-2 pt-3 border-t border-slate-700/60">
-								<button
-										type="button"
-										onclick={() => (selectedId = doc.id)}
-										class="flex-1 text-xs font-semibold py-2 px-3 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 transition-colors"
-								>
-									{isSelected ? '✓ Kiválasztva' : 'Kiválasztás'}
-								</button>
-								<a
-										href={docUrl}
-										download={doc.fileName}
-										class="flex-1 text-xs font-semibold py-2 px-3 rounded-lg bg-slate-600 hover:bg-slate-500 text-white text-center transition-colors flex items-center justify-center gap-1"
-								>
-									<span>⬇</span> Letöltés
-								</a>
-							</div>
+					<li
+						class="min-w-0 rounded-xl border p-4 transition-all sm:p-5 {isSelected
+							? 'border-slate-500 bg-slate-800/90 ring-1 ring-slate-500'
+							: 'border-slate-700 bg-slate-800 hover:border-slate-600'}"
+					>
+						<div class="flex flex-wrap items-center gap-2">
+							<span
+								class="shrink-0 rounded px-2 py-0.5 text-[0.65rem] font-bold text-white {fileType(doc) ===
+								'PDF'
+									? 'bg-red-600'
+									: 'bg-amber-600'}"
+							>
+								{fileType(doc)}
+							</span>
+							<h3 class="min-w-0 flex-1 text-sm font-medium leading-snug text-slate-100 break-words sm:text-base">
+								{doc.title}
+							</h3>
 						</div>
-					{/each}
-				</div>
-			</div>
 
-			<!-- NÉZŐKE -->
-			<div class="lg:col-span-7 bg-slate-800 border border-slate-700 rounded-xl overflow-hidden flex flex-col h-[750px] lg:sticky lg:top-24 shadow-2xl">
-				<div class="bg-slate-900/80 px-4 py-3 border-b border-slate-700 flex justify-between items-center text-sm">
-					<div class="truncate mr-4 text-slate-300">
+						{#if doc.subtitle}
+							<p class="mt-1.5 text-xs leading-relaxed text-slate-400">{doc.subtitle}</p>
+						{/if}
+
+						<div class="mt-3 flex flex-col gap-2 border-t border-slate-700/60 pt-3 sm:flex-row">
+							<button
+								type="button"
+								onclick={() => (selectedSlug = doc.slug)}
+								class="flex-1 rounded-lg bg-slate-700 px-3 py-2 text-xs font-semibold text-slate-200 transition-colors hover:bg-slate-600"
+							>
+								{isSelected ? '✓ Kiválasztva' : 'Kiválasztás'}
+							</button>
+
+							<a
+								href={doc.url}
+								download={doc.fileName}
+								class="flex flex-1 items-center justify-center gap-1 rounded-lg bg-slate-600 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-500"
+							>
+								<span aria-hidden="true">⬇</span> Letöltés
+							</a>
+						</div>
+					</li>
+				{/each}
+			</ul>
+		</section>
+
+		<!-- NÉZŐKE -->
+		<section class="min-w-0 lg:col-span-7 lg:sticky lg:top-20">
+			<div class="overflow-hidden rounded-xl border border-slate-700 bg-slate-800 shadow-2xl">
+				<div
+					class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 bg-slate-900/80 px-3 py-2.5 text-xs sm:text-sm"
+				>
+					<p class="min-w-0 truncate text-slate-300">
 						<span class="text-slate-400">Megnyitva:</span>
-						<strong class="text-white ml-1">{selectedDoc?.title}</strong>
-					</div>
-					{#if currentUrl}
-						<a href={currentUrl} target="_blank" rel="noopener noreferrer" class="text-xs text-slate-400 hover:text-white shrink-0">
-							Megnyitás új lapon ↗
+						<strong class="ml-1 text-white">{selected?.title}</strong>
+					</p>
+
+					{#if selected?.url}
+						<a
+							href={selected.url}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="shrink-0 text-xs text-slate-400 transition-colors hover:text-white"
+						>
+							Új lapon ↗
 						</a>
 					{/if}
 				</div>
 
-				<div class="flex-1 w-full h-full bg-slate-950">
-					{#if selectedDoc?.type === 'PPT'}
-						<div class="h-full flex flex-col items-center justify-center p-8 text-center gap-4">
-							<span class="text-5xl">📊</span>
-							<h3 class="text-xl font-bold text-white">PowerPoint Prezentáció</h3>
-							<p class="text-sm text-slate-400 max-w-sm">
-								A prezentációk böngészőben közvetlenül nem jeleníthetők meg. Kattints a gombra a letöltéshez:
+				<div class="h-[min(75vh,760px)] min-h-[320px] w-full bg-slate-950">
+					{#if selected && isEmbeddable(selected)}
+						<iframe
+							src={selected.url}
+							title={selected.title}
+							class="h-full w-full border-none"
+							loading="lazy"
+						></iframe>
+					{:else if selected}
+						<div class="flex h-full flex-col items-center justify-center gap-4 p-6 text-center sm:p-8">
+							<span aria-hidden="true" class="text-4xl sm:text-5xl">📊</span>
+							<h3 class="text-lg font-bold text-white sm:text-xl">Böngészőben nem jeleníthető meg</h3>
+							<p class="max-w-sm text-sm text-slate-400">
+								Töltsd le a fájlt az alábbi gombbal, és nyisd meg a saját programoddal.
 							</p>
 							<a
-									href={currentUrl}
-									download={selectedDoc.fileName}
-									class="mt-2 bg-amber-600 hover:bg-amber-500 text-white font-medium text-sm py-2.5 px-5 rounded-lg transition-colors shadow-lg inline-block"
+								href={selected.url}
+								download={selected.fileName}
+								class="inline-block rounded-lg bg-amber-600 px-5 py-2.5 text-sm font-medium text-white shadow-lg transition-colors hover:bg-amber-500"
 							>
-								⬇ Letöltés ({selectedDoc.fileName})
+								⬇ Letöltés
 							</a>
 						</div>
-					{:else if selectedDoc}
-						<iframe
-								src={currentUrl}
-								title={selectedDoc.title}
-								class="w-full h-full border-none"
-						></iframe>
 					{/if}
 				</div>
 			</div>
-		</div>
-	{/if}
-</div>
+		</section>
+	</div>
+{/if}
