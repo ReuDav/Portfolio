@@ -41,7 +41,7 @@
 			<div
 				class="flex items-center justify-between gap-3 border-t border-slate-700/60 pt-4 text-sm font-semibold text-slate-300 transition-colors group-hover:text-white"
 			>
-				<span>{count} tananyag</span>
+				<span>{count > 0 ? `${count} tananyag` : 'Hamarosan'}</span>
 				<span class="shrink-0 transition-transform group-hover:translate-x-1">Megnyitás →</span>
 			</div>
 		</a>
