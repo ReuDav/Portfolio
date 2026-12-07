@@ -17,6 +17,8 @@ export default defineConfig({
 	plugins: [
 		tailwindcss(),
 		sveltekit({
+			// A kis CSS-t inline-oljuk, így nem blokkolja a renderelést.
+			inlineStyleThreshold: 8192,
 			compilerOptions: {
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true

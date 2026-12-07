@@ -60,7 +60,7 @@
 					{@const isSelected = selected?.slug === doc.slug}
 
 					<li
-						class="min-w-0 rounded-xl border p-4 transition-all sm:p-5 {isSelected
+						class="min-w-0 rounded-xl border p-4 transition-all [contain-intrinsic-size:auto_170px] [content-visibility:auto] sm:p-5 {isSelected
 							? 'border-slate-500 bg-slate-800/90 ring-1 ring-slate-500'
 							: 'border-slate-700 bg-slate-800 hover:border-slate-600'}"
 					>
