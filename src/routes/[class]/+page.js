@@ -7,11 +7,16 @@ export async function load({ fetch, params }) {
 		error(404, 'Ismeretlen évfolyam');
 	}
 
-	const classData = await fetchClass(fetch, params.class);
+	const result = await fetchClass(fetch, params.class);
 
-	if (!classData) {
-		error(404, 'Az évfolyam tananyagai nem érhetők el');
+	if (!result.ok) {
+		error(
+			result.status,
+			result.status === 404
+				? 'Az évfolyam nem található'
+				: 'A tananyagok jelenleg nem érhetők el, kérjük próbáld újra később'
+		);
 	}
 
-	return { classData };
+	return { classData: result.data };
 }

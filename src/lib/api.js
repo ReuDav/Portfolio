@@ -17,35 +17,59 @@ const CACHE_TTL = 300_000;
 const classCache = new Map();
 
 /**
+ * @typedef {{ ok: true, data: any } | { ok: false, status: number }} ClassResult
+ */
+
+/**
  * Egy évfolyam adatai az API-ról (rövid ideig cache-elve).
+ *
+ * A hiba oka számít: valódi 404 csak akkor jön vissza, ha az API is 404-et
+ * adott (ismeretlen osztály). Minden más – 5xx, hálózati hiba, értelmezhetetlen
+ * válasz – `503`, mert az átmeneti kiesés, nem hiányzó tartalom.
+ *
  * @param {typeof fetch} fetchFn
  * @param {string} slug
- * @returns {Promise<any | null>}
+ * @returns {Promise<ClassResult>}
  */
 export async function fetchClass(fetchFn, slug) {
 	const now = Date.now();
 	const cached = classCache.get(slug);
 
 	if (cached && cached.expires > now) {
-		return cached.data;
+		return { ok: true, data: cached.data };
 	}
 
-	const response = await fetchFn(`${API_BASE}/api/class?class=${encodeURIComponent(slug)}`);
+	/** @type {Response} */
+	let response;
+
+	try {
+		response = await fetchFn(`${API_BASE}/api/class?class=${encodeURIComponent(slug)}`);
+	} catch {
+		// Hálózati hiba / DNS / timeout: az API nem elérhető.
+		return { ok: false, status: 503 };
+	}
+
+	if (response.status === 404) {
+		return { ok: false, status: 404 };
+	}
 
 	if (!response.ok) {
-		return null;
+		return { ok: false, status: 503 };
 	}
 
 	try {
 		const payload = await response.json();
 		const data = payload?.data ?? null;
 
-		if (data) {
-			classCache.set(slug, { expires: now + CACHE_TTL, data });
+		// 200, de nincs benne használható adat: szerződésszegés az API felől.
+		if (!data) {
+			return { ok: false, status: 503 };
 		}
 
-		return data;
+		classCache.set(slug, { expires: now + CACHE_TTL, data });
+
+		return { ok: true, data };
 	} catch {
-		return null;
+		return { ok: false, status: 503 };
 	}
 }
