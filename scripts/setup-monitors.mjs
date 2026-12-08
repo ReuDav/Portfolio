@@ -34,7 +34,9 @@ const MONITORS = [
 const token = (process.env.BETTER_STACK_API_TOKEN ?? '').trim();
 const dryRun = process.argv.includes('--dry-run');
 
-if (!token) {
+// `--dry-run` tokennel is csak előnézet, token nélkül pedig épp azt mutatja meg,
+// mit hozna létre – ezért ilyenkor nem kell titok a futtatáshoz.
+if (!token && !dryRun) {
 	console.error('Hiányzó BETTER_STACK_API_TOKEN környezeti változó.');
 	process.exit(1);
 }
@@ -76,7 +78,11 @@ async function existingUrls() {
 }
 
 async function main() {
-	const existing = await existingUrls();
+	if (!token) {
+		console.log('(nincs token: csak előnézet, a meglévő monitorokat nem tudom kihagyni)\n');
+	}
+
+	const existing = token ? await existingUrls() : new Set();
 
 	for (const monitor of MONITORS) {
 		if (existing.has(monitor.url.replace(/\/$/, ''))) {
