@@ -1,5 +1,6 @@
 <script>
 	import { page } from '$app/state';
+	import { siteOrigin } from '#lib/origin.js';
 
 	/**
 	 * Megosztási (Open Graph / Twitter) és keresőmotor-meta tagek egy helyen.
@@ -30,8 +31,11 @@
 
 	const fullTitle = $derived(title === SITE_NAME ? title : `${title} – ${SITE_NAME}`);
 	const descriptionText = $derived(description || FALLBACK_DESCRIPTION);
-	const canonical = $derived(`${page.url.origin}${page.url.pathname}`);
-	const imageUrl = $derived(new URL(image, page.url.origin).href);
+	// Az origin a Host fejlécből jön, ezért csak ismert hosztot fogadunk el
+	// (idegen domain ne kerülhessen a canonical/OG tagekbe).
+	const origin = $derived(siteOrigin(page.url));
+	const canonical = $derived(`${origin}${page.url.pathname}`);
+	const imageUrl = $derived(new URL(image, origin).href);
 </script>
 
 <svelte:head>

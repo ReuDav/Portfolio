@@ -1,5 +1,6 @@
 import { CLASSES } from '#lib/classes.js';
 import { fetchClass } from '#lib/api.js';
+import { siteOrigin } from '#lib/origin.js';
 
 /**
  * sitemap.xml – a kezdőlap, az évfolyamok és a tantárgyoldalak.
@@ -16,6 +17,8 @@ const CACHE_SECONDS = 300;
  */
 function xmlEscape(value) {
 	return value
+		// XML 1.0-ben tiltott vezérlőkarakterek kiszűrése.
+		.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
 		.replace(/&/g, '&amp;')
 		.replace(/</g, '&lt;')
 		.replace(/>/g, '&gt;')
@@ -29,7 +32,7 @@ function xmlEscape(value) {
 
 /** @type {import('./$types').RequestHandler} */
 export async function GET({ fetch, url }) {
-	const origin = url.origin;
+	const origin = siteOrigin(url);
 
 	/** @type {SitemapEntry[]} */
 	const entries = [{ loc: `${origin}/`, priority: '1.0' }];

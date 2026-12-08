@@ -47,6 +47,33 @@ const KIND_ICONS = {
 	other: '📄'
 };
 
+/**
+ * Csak oldal-relatív vagy http(s) URL-t engedünk a linkekbe/iframe-be.
+ * Az API-ból jövő adat így nem válhat `javascript:`/`data:` URL-lé.
+ * @param {any} value
+ * @returns {string}
+ */
+export function safeUrl(value) {
+	const raw = String(value ?? '').trim();
+
+	if (raw === '') {
+		return '';
+	}
+
+	// Same-origin relatív út (az API ezt adja, ha nincs beállított bázis-URL).
+	if (raw.startsWith('/') && !raw.startsWith('//')) {
+		return raw;
+	}
+
+	try {
+		const url = new URL(raw);
+
+		return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : '';
+	} catch {
+		return '';
+	}
+}
+
 const FALLBACK_ICON = '📄';
 const KB = 1024;
 const MB = 1024 * 1024;
@@ -108,5 +135,9 @@ export function sizeLabel(size) {
  * @returns {{ doc: any, info: DocType, size: string }}
  */
 export function documentView(doc) {
-	return { doc, info: fileInfo(doc), size: sizeLabel(doc?.size) };
+	return {
+		doc: { ...doc, url: safeUrl(doc?.url) },
+		info: fileInfo(doc),
+		size: sizeLabel(doc?.size)
+	};
 }
