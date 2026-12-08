@@ -1,8 +1,14 @@
 <script>
+	import { afterNavigate } from '$app/navigation';
 	import favicon from '#lib/assets/favicon.svg';
 	import { CLASSES } from '#lib/classes.js';
+	import { resetPageReports } from '#lib/monitoring.js';
 	import '../app.css';
 	import { inject } from '@vercel/analytics';
+
+	// A hibajelentés dedupe-ja és 20-as limitje oldalanként érvényes, ezért a
+	// navigáció végén ürítjük (az első, betöltéskori hívás üres halmazt talál).
+	afterNavigate(() => resetPageReports());
 
 	// Az analytics szkriptet csak a Vercelről kiszolgált oldalakon töltjük be
 	// (helyi preview-ban nincs /_vercel/insights, ami 404-et és konzolhibát adna).

@@ -13,7 +13,9 @@ csomagjára épül: 10 monitor (3 perces ellenőrzés, e-mail/Slack riasztás) �
 - `src/hooks.client.js` – `window.onerror`, `unhandledrejection`, valamint a
   SvelteKit `handleError` (ide fut be az 503-as navigáció is).
 - `src/lib/monitoring.js` – payload, dedupe (azonos hiba oldalanként egyszer),
-  oldalanként max. 20 esemény, `navigator.sendBeacon`.
+  oldalanként max. 20 esemény, `navigator.sendBeacon`. A keretet a
+  `+layout.svelte` `afterNavigate`-je üríti, tehát kliensoldali navigáció után
+  újra 20 esemény mehet ki.
 - `src/routes/error-report/+server.js` – validálás, méretkorlát (8 KB),
   majd továbbítás a szolgáltatónak. A token **szerveroldalon marad**, a
   böngésző sosem látja. Áramláskorlát nincs: serverless alatt a

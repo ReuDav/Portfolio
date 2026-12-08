@@ -18,6 +18,14 @@ const MAX_MESSAGE = 500;
 const sent = new Set();
 
 /**
+ * Új oldal = új keret: SvelteKit kliensoldali navigáció után a dedupe és a
+ * 20-as limit újraindul, különben egy hosszú munkamenetben elfogyna a keret.
+ */
+export function resetPageReports() {
+	sent.clear();
+}
+
+/**
  * @param {unknown} error
  * @returns {string}
  */
