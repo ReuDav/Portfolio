@@ -19,8 +19,9 @@
 			: 'A tananyagok jelenleg nem érhetők el. Az oldal mögötti szolgáltatás átmenetileg nem válaszol – kérjük, próbáld újra néhány perc múlva.'
 	);
 
-	// A load-ból érkező konkrét üzenet (pl. „Ismeretlen évfolyam”), ha van ilyen.
-	const detail = $derived(page.error?.message ?? '');
+	// Csak ismert, de hiányzó tartalomnál van részlet (pl. „Ismeretlen tantárgy”);
+	// teljesen ismeretlen útvonalnál a load nem ad ilyet.
+	const detail = $derived(page.error?.detail ?? '');
 
 	function retry() {
 		location.reload();
