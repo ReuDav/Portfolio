@@ -7,47 +7,21 @@
  *
  * Ha a két változó nincs beállítva, a végpont csendben eldobja az eseményt
  * (204), tehát a monitorozás bekapcsolása előtt sem törik meg semmi.
+ *
+ * Szándékosan nincs benne áramláskorlát: serverless alatt egy példányonkénti
+ * számláló hideg indításkor üres, több példányon pedig külön számol, tehát nem
+ * véd semmit – viszont a 429-et a böngésző hibaeseményként látja. A spam ellen
+ * a szolgáltató (Better Stack) saját limite és a kliensoldali dedupe véd.
  */
 
 // A konfigurációt a folyamat környezetéből olvassuk: ez a dev szerveren és a
 // Vercel Node futtatókörnyezetében is ugyanúgy működik.
 
 const MAX_BODY_BYTES = 8192;
-const WINDOW_MS = 60_000;
-const MAX_REQUESTS_PER_WINDOW = 30;
 const MAX_MESSAGE = 500;
 const MAX_FIELD = 300;
 
 const KINDS = new Set(['uncaught', 'unhandledrejection', 'navigation', 'resource']);
-
-/** @type {Map<string, { count: number, reset: number }>} */
-const buckets = new Map();
-
-/**
- * Egyszerű, példányonkénti áramláskorlát: a végpont nem gyűjtőtár,
- * csak a nyilvánvaló visszaélést (spam) fogja meg.
- *
- * @param {string} ip
- * @returns {boolean}
- */
-function isRateLimited(ip) {
-	const now = Date.now();
-	const bucket = buckets.get(ip);
-
-	if (!bucket || bucket.reset <= now) {
-		if (buckets.size > 5000) {
-			buckets.clear();
-		}
-
-		buckets.set(ip, { count: 1, reset: now + WINDOW_MS });
-
-		return false;
-	}
-
-	bucket.count += 1;
-
-	return bucket.count > MAX_REQUESTS_PER_WINDOW;
-}
 
 /**
  * @param {unknown} value
@@ -67,20 +41,7 @@ function empty(status) {
 }
 
 /** @type {import('./$types').RequestHandler} */
-export async function POST({ request, getClientAddress }) {
-	/** @type {string} */
-	let ip = 'unknown';
-
-	try {
-		ip = getClientAddress();
-	} catch {
-		// Nem minden futtatókörnyezetben érhető el; a korlát ilyenkor közös.
-	}
-
-	if (isRateLimited(ip)) {
-		return empty(429);
-	}
-
+export async function POST({ request }) {
 	const raw = await request.text();
 
 	if (raw.length > MAX_BODY_BYTES) {

@@ -16,8 +16,10 @@ csomagjára épül: 10 monitor (3 perces ellenőrzés, e-mail/Slack riasztás) �
 - `src/lib/monitoring.js` – payload, dedupe (azonos hiba oldalanként egyszer),
   oldalanként max. 20 esemény, `navigator.sendBeacon`.
 - `src/routes/error-report/+server.js` – validálás, méretkorlát (8 KB),
-  IP-nkénti 30 kérés/perc, majd továbbítás a szolgáltatónak. A token
-  **szerveroldalon marad**, a böngésző sosem látja.
+  majd továbbítás a szolgáltatónak. A token **szerveroldalon marad**, a
+  böngésző sosem látja. Áramláskorlát nincs: serverless alatt a
+  példányonkénti számláló nem védene, a 429-et pedig a böngésző hibaként
+  látná – a spamet a szolgáltató limite és a kliensoldali dedupe fogja meg.
 
 Bekapcsolás (két szerveroldali változó kell):
 
