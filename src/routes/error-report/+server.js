@@ -21,7 +21,7 @@ const MAX_BODY_BYTES = 8192;
 const MAX_MESSAGE = 500;
 const MAX_FIELD = 300;
 
-const KINDS = new Set(['uncaught', 'unhandledrejection', 'navigation', 'resource']);
+const KINDS = new Set(['uncaught', 'unhandledrejection', 'navigation']);
 
 /**
  * @param {unknown} value
@@ -81,7 +81,9 @@ export async function POST({ request }) {
 		url: text(payload.url),
 		referrer: text(payload.referrer),
 		user_agent: text(payload.userAgent),
-		dt: text(payload.ts, 40) || new Date().toISOString()
+		// A fogadás ideje: a kliens órája nem megbízható, és így nincs
+		// kitöltetlen mező sem.
+		dt: new Date().toISOString()
 	};
 
 	try {

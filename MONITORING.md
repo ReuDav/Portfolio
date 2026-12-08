@@ -10,9 +10,8 @@ csomagjára épül: 10 monitor (3 perces ellenőrzés, e-mail/Slack riasztás) �
 
 Útvonal: `böngésző → /error-report (saját origin) → Better Stack Logs`.
 
-- `src/hooks.client.js` – `window.onerror`, `unhandledrejection`, erőforrás-
-  betöltési hibák, valamint a SvelteKit `handleError` (ide fut be az 503-as
-  navigáció is).
+- `src/hooks.client.js` – `window.onerror`, `unhandledrejection`, valamint a
+  SvelteKit `handleError` (ide fut be az 503-as navigáció is).
 - `src/lib/monitoring.js` – payload, dedupe (azonos hiba oldalanként egyszer),
   oldalanként max. 20 esemény, `navigator.sendBeacon`.
 - `src/routes/error-report/+server.js` – validálás, méretkorlát (8 KB),
@@ -62,7 +61,7 @@ e-mailben megy a fiók e-mail-címére; Slack is köthető.
 ## Mit gyűjtünk a böngészőből
 
 Csak a hiba tényét és a diagnosztikához szükséges mezőket: hibatípus
-(`uncaught` / `unhandledrejection` / `navigation` / `resource`), üzenet
+(`uncaught` / `unhandledrejection` / `navigation`), üzenet
 (max. 500 karakter), HTTP-státusz, oldalútvonal, referrer, user agent,
 időbélyeg. `navigation` eseménynél az útvonal a **megcélzott** oldal
 (pl. `/9`), nem a hiba pillanatában még látható előző oldal. **Nincs** cookie, beviteli adat, e-mail-cím vagy munkamenet-azonosító.
