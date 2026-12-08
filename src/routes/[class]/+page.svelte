@@ -9,7 +9,9 @@
 
 	const classData = $derived(data.classData);
 	const subjects = $derived(Array.isArray(classData?.subjects) ? classData.subjects : []);
+	const documents = $derived(Array.isArray(classData?.documents) ? classData.documents : []);
 	const hasSubjects = $derived(subjects.length > 0);
+	const hasDocuments = $derived(documents.length > 0);
 </script>
 
 <Seo title={classData.name} description={classData.subtitle} />
@@ -17,9 +19,15 @@
 <div class="flex flex-col gap-6 sm:gap-8">
 	<PageHeader badge={classData.name} title={classData.title} subtitle={classData.subtitle} />
 
+	<!-- A tantárgyak és az osztályszintű dokumentumok egymás mellett is megjelennek. -->
 	{#if hasSubjects}
 		<SubjectsGrid classSlug={classData.slug} {subjects} />
-	{:else}
-		<DocViewer documents={classData.documents} />
+	{/if}
+
+	{#if hasDocuments}
+		<DocViewer {documents} />
+	{:else if !hasSubjects}
+		<!-- Se tantárgy, se dokumentum: a nézegető „Hamarosan” állapota jelenik meg. -->
+		<DocViewer documents={[]} />
 	{/if}
 </div>
