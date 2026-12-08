@@ -18,11 +18,23 @@ const MAX_MESSAGE = 500;
 const sent = new Set();
 
 /**
+ * Melyik oldalhoz tartozik a `sent` halmaz. A navigációs hiba a *megcélzott*
+ * oldalra szól, ezért ez a cím nem feltétlenül a látható oldal.
+ */
+let framePath = currentPath();
+
+/** @returns {string} */
+function currentPath() {
+	return typeof location === 'undefined' ? '' : `${location.pathname}${location.search}`;
+}
+
+/**
  * Új oldal = új keret: SvelteKit kliensoldali navigáció után a dedupe és a
  * 20-as limit újraindul, különben egy hosszú munkamenetben elfogyna a keret.
  */
 export function resetPageReports() {
 	sent.clear();
+	framePath = currentPath();
 }
 
 /**
@@ -49,6 +61,14 @@ export function reportClientError(input) {
 	const status = Number(input.status) || 0;
 	const path = input.path ?? `${location.pathname}${location.search}`;
 	const key = `${input.kind}|${status}|${message}|${path}`;
+
+	// A navigációs hiba a megcélzott oldalhoz tartozik, ami még nem a látható
+	// oldal: ott új keret nyílik, különben az előző oldal már elhasznált 20-as
+	// kerete elnyelné a hibát (a handleError az afterNavigate előtt fut).
+	if (path !== framePath) {
+		sent.clear();
+		framePath = path;
+	}
 
 	// Azonos hiba oldalanként egyszer, összesen MAX_PER_PAGE darab.
 	if (sent.has(key) || sent.size >= MAX_PER_PAGE) return;
