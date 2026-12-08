@@ -62,7 +62,8 @@ e-mailben megy a fiók e-mail-címére; Slack is köthető.
 Csak a hiba tényét és a diagnosztikához szükséges mezőket: hibatípus
 (`uncaught` / `unhandledrejection` / `navigation` / `resource`), üzenet
 (max. 500 karakter), HTTP-státusz, oldalútvonal, referrer, user agent,
-időbélyeg. **Nincs** cookie, beviteli adat, e-mail-cím vagy munkamenet-azonosító.
+időbélyeg. `navigation` eseménynél az útvonal a **megcélzott** oldal
+(pl. `/9`), nem a hiba pillanatában még látható előző oldal. **Nincs** cookie, beviteli adat, e-mail-cím vagy munkamenet-azonosító.
 
 ## Ellenőrzés
 

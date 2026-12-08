@@ -33,6 +33,25 @@ function cut(value, limit) {
 }
 
 /**
+ * A jelentett URL-t útvonallá alakítja. A saját originen maradó címeknél csak az
+ * útvonal és a query megy ki, hogy ne kerüljön domain a gyűjtőbe.
+ *
+ * @param {unknown} value
+ * @returns {string}
+ */
+function toPath(value) {
+	const base = typeof window !== 'undefined' ? window.location.origin : 'http://localhost';
+
+	try {
+		const url = value instanceof URL ? value : new URL(String(value ?? ''), base);
+
+		return url.origin === base ? `${url.pathname}${url.search}` : url.href;
+	} catch {
+		return '';
+	}
+}
+
+/**
  * @param {unknown} error
  * @returns {string}
  */
@@ -55,7 +74,7 @@ export function describeError(error) {
 /**
  * Egy hiba elküldése a saját végpontnak. Böngészőn kívül (SSR) nem csinál semmit.
  *
- * @param {{ kind: string, message: unknown, status?: unknown }} input
+ * @param {{ kind: string, message: unknown, status?: unknown, url?: unknown }} input
  */
 export function reportClientError(input) {
 	if (disabled || typeof window === 'undefined' || !input || !input.kind) {
@@ -64,7 +83,11 @@ export function reportClientError(input) {
 
 	const status = Number(input.status) || 0;
 	const message = cut(input.message, MAX_MESSAGE);
-	const path = `${window.location.pathname}${window.location.search}`;
+	// Sikertelen navigációnál nem az aktuális oldal a lényeges, hanem a cél, ezért
+	// a hívó megadhatja (a `handleError` eseményének URL-je).
+	const path =
+		(input.url === undefined ? '' : toPath(input.url)) ||
+		`${window.location.pathname}${window.location.search}`;
 	const key = `${input.kind}|${status}|${message}|${path}`;
 
 	if (sent.has(key)) {

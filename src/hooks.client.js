@@ -37,12 +37,22 @@ export function init() {
 
 /**
  * SvelteKit hiba-hook: minden nem kezelt load/navigációs hiba ide fut be.
- * @param {{ error: unknown, status: number }} input
+ *
+ * Az `event.url` a **megcélzott** oldal címe (a `handleError` a navigáció
+ * betöltése közben fut le), ezért ez megy ki `url`-ként, nem a `location`.
+ * A státuszt az `error`-ból vesszük: a SvelteKit 3-ban a hook bemenetének
+ * `status` mezője csak fejlesztői módban, elavultként van jelen.
+ *
+ * @param {{ kind?: string, error?: any, event?: { url?: URL } }} input
  */
-export function handleError({ error, status }) {
+export function handleError({ kind = 'unknown', error, event }) {
+	const status =
+		kind === 'app' || kind === 'framework' ? Number(error?.status) || 500 : 500;
+
 	reportClientError({
 		kind: 'navigation',
 		status,
-		message: describeError(error)
+		message: describeError(error),
+		url: event?.url
 	});
 }
