@@ -1,14 +1,12 @@
 <script>
 	import { CLASSES } from '#lib/classes.js';
+	import Seo from '#lib/components/Seo.svelte';
 </script>
 
-<svelte:head>
-	<title>Legyél Informatikus – Informatikai segédanyagok</title>
-	<meta
-		name="description"
-		content="Informatikai segédanyagok, tananyagok és diasorok évfolyamokra bontva."
-	/>
-</svelte:head>
+<Seo
+	title="Informatikai segédanyagok"
+	description="Informatikai segédanyagok, tananyagok és diasorok évfolyamokra bontva."
+/>
 
 <div class="flex flex-col gap-6 sm:gap-8">
 	<header class="border-b border-slate-700 pb-5 sm:pb-6">

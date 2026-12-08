@@ -1,6 +1,7 @@
 <script>
 	import DocViewer from '#lib/components/DocViewer.svelte';
 	import PageHeader from '#lib/components/PageHeader.svelte';
+	import Seo from '#lib/components/Seo.svelte';
 	import SubjectsGrid from '#lib/components/SubjectsGrid.svelte';
 
 	/** @type {{ data: { classData: any } }} */
@@ -11,12 +12,7 @@
 	const hasSubjects = $derived(subjects.length > 0);
 </script>
 
-<svelte:head>
-	<title>{classData.name} – Legyél Informatikus</title>
-	{#if classData.subtitle}
-		<meta name="description" content={classData.subtitle} />
-	{/if}
-</svelte:head>
+<Seo title={classData.name} description={classData.subtitle} />
 
 <div class="flex flex-col gap-6 sm:gap-8">
 	<PageHeader badge={classData.name} title={classData.title} subtitle={classData.subtitle} />

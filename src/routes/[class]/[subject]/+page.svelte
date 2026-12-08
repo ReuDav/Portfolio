@@ -1,6 +1,7 @@
 <script>
 	import DocViewer from '#lib/components/DocViewer.svelte';
 	import PageHeader from '#lib/components/PageHeader.svelte';
+	import Seo from '#lib/components/Seo.svelte';
 
 	/** @type {{ data: { classData: any, subject: any } }} */
 	let { data } = $props();
@@ -9,12 +10,7 @@
 	const subject = $derived(data.subject);
 </script>
 
-<svelte:head>
-	<title>{subject.name} – {classData.name} – Legyél Informatikus</title>
-	{#if subject.description}
-		<meta name="description" content={subject.description} />
-	{/if}
-</svelte:head>
+<Seo title={`${subject.name} – ${classData.name}`} description={subject.description} />
 
 <div class="flex flex-col gap-6 sm:gap-8">
 	<a
