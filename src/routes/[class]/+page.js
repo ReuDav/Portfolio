@@ -1,0 +1,22 @@
+import { error } from '@sveltejs/kit';
+import { fetchClass } from '#lib/api.js';
+import { isClassSlug } from '#lib/classes.js';
+
+export async function load({ fetch, params }) {
+	// Teljesen ismeretlen cím: nincs részlet, mert nem tudjuk, mit keresett.
+	if (!isClassSlug(params.class)) {
+		error(404, 'Az oldal nem található');
+	}
+
+	const result = await fetchClass(fetch, params.class);
+
+	if (!result.ok) {
+		if (result.status === 404) {
+			error(404, 'Az oldal nem található', { detail: 'Az évfolyam nem található' });
+		}
+
+		error(503, 'A tananyagok jelenleg nem érhetők el');
+	}
+
+	return { classData: result.data };
+}
