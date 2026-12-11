@@ -2,4 +2,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://legyelinformatikus.hu/sitemap.xml
+Sitemap: https://www.legyelinformatikus.hu/sitemap.xml

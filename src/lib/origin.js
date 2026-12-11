@@ -1,8 +1,9 @@
 /**
  * A nyilvános oldal originje. A canonical/OG URL-eket és a sitemapet ebből
  * képezzük, ha a kérés Host fejléce nem ismert hosztot tartalmaz.
+ * A kanonikus hoszt a www: a csúcsdomain a Vercelen 308-cal ide irányít.
  */
-export const SITE_ORIGIN = 'https://legyelinformatikus.hu';
+export const SITE_ORIGIN = 'https://www.legyelinformatikus.hu';
 
 /** @type {string[]} */
 const KNOWN_HOSTS = ['legyelinformatikus.hu', 'www.legyelinformatikus.hu'];
@@ -37,5 +38,15 @@ function isKnownHost(hostname) {
  * @returns {string}
  */
 export function siteOrigin(url) {
-	return isKnownHost(url.hostname) ? url.origin : SITE_ORIGIN;
+	if (!isKnownHost(url.hostname)) {
+		return SITE_ORIGIN;
+	}
+
+	// A csúcsdomain 308-cal a www-re irányít, ezért a canonical és a sitemap
+	// mindig a www alakot használja, hogy ne legyen átirányítás-lánc.
+	if (url.hostname.toLowerCase() === 'legyelinformatikus.hu') {
+		return SITE_ORIGIN;
+	}
+
+	return url.origin;
 }
