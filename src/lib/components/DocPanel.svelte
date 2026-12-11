@@ -18,7 +18,7 @@
 	<h3 class="text-lg font-bold text-white sm:text-xl">{title}</h3>
 	<p class="max-w-sm text-sm text-slate-400">{text}</p>
 	{#if meta}
-		<p class="text-xs text-slate-500">{meta}</p>
+		<p class="text-xs text-slate-400">{meta}</p>
 	{/if}
 	{@render children?.()}
 </div>

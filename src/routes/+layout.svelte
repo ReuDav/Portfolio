@@ -37,6 +37,21 @@
 <svelte:head>
 	<link rel="icon" href={favicon} />
 	<link rel="preconnect" href="https://api.legyelinformatikus.hu" />
+	<!-- A leggyakrabban használt betűtípus-változatok előtöltése (kevesebb villanás). -->
+	<link
+		rel="preload"
+		href="/fonts/ubuntu-400-latin.woff2"
+		as="font"
+		type="font/woff2"
+		crossorigin="anonymous"
+	/>
+	<link
+		rel="preload"
+		href="/fonts/ubuntu-400-latin-ext.woff2"
+		as="font"
+		type="font/woff2"
+		crossorigin="anonymous"
+	/>
 </svelte:head>
 
 <div class="flex min-h-screen flex-col bg-slate-900 font-sans text-slate-200 antialiased">
@@ -70,7 +85,7 @@
 			<!-- HAMBURGER GOMB (MOBIL) -->
 			<button
 				type="button"
-				class="shrink-0 rounded-lg p-2 text-slate-300 transition-colors hover:bg-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 md:hidden"
+				class="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg p-2 text-slate-300 transition-colors hover:bg-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 md:hidden"
 				onclick={() => (isMenuOpen = !isMenuOpen)}
 				aria-label="Menü kapcsolása"
 				aria-expanded={isMenuOpen}
@@ -96,14 +111,22 @@
 			</button>
 		</div>
 
-		<!-- MOBIL NAVIGÁCIÓ -->
-		{#if isMenuOpen}
-			<nav
-				id="mobile-menu"
-				class="border-t border-slate-700 bg-slate-800 px-3 pb-3 pt-2 md:hidden"
-				aria-label="Mobil navigáció"
-			>
-				<ul class="flex flex-col gap-1">
+		<!--
+			MOBIL NAVIGÁCIÓ
+			A menü mindig a DOM-ban van, a nyitás/zárás a rácssor magasságát
+			animálja (0fr <-> 1fr), ezért mindkét irányban simán csúszik. Zárva
+			`inert`, így a linkek nem kapnak fókuszt és nem olvassa fel őket a
+			képernyőolvasó.
+		-->
+		<div
+			class="grid overflow-hidden bg-slate-800 transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none md:hidden {isMenuOpen
+				? 'grid-rows-[1fr] border-t border-slate-700 opacity-100'
+				: 'grid-rows-[0fr] opacity-0'}"
+			inert={!isMenuOpen}
+			aria-hidden={!isMenuOpen}
+		>
+			<nav id="mobile-menu" class="min-h-0 md:hidden" aria-label="Mobil navigáció">
+				<ul class="flex flex-col gap-1 px-3 pt-2 pb-3">
 					{#each CLASSES as item (item.slug)}
 						<li>
 							<a
@@ -117,7 +140,7 @@
 					{/each}
 				</ul>
 			</nav>
-		{/if}
+		</div>
 	</header>
 
 	<!-- TARTALOM -->

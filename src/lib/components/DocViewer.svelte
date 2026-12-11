@@ -66,14 +66,16 @@
 							href={selected.doc.url}
 							target="_blank"
 							rel="noopener noreferrer"
-							class="shrink-0 text-xs text-slate-400 transition-colors hover:text-white"
+							class="inline-flex min-h-11 shrink-0 items-center gap-1 text-xs text-slate-400 transition-colors hover:text-white"
 						>
 							Új lapon ↗
 						</a>
 					{/if}
 				</div>
 
-				<div class="h-[min(75vh,760px)] min-h-[320px] w-full bg-slate-950">
+				<div
+					class="h-[min(65vh,760px)] min-h-[300px] w-full bg-slate-950 sm:h-[min(75vh,760px)] sm:min-h-[320px]"
+				>
 					{#if selected && selected.info.kind === 'pdf' && embedRequested}
 						<iframe
 							src={selected.doc.url}
@@ -89,7 +91,7 @@
 							<button
 								type="button"
 								onclick={() => (embedRequested = true)}
-								class="inline-block rounded-lg bg-slate-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-500"
+								class="inline-flex min-h-11 items-center justify-center rounded-lg bg-slate-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-500"
 							>
 								▶ Megnyitás a nézegetőben
 							</button>
@@ -97,7 +99,7 @@
 								href={selected.doc.url}
 								target="_blank"
 								rel="noopener noreferrer"
-								class="text-xs text-slate-400 transition-colors hover:text-white"
+								class="inline-flex min-h-11 items-center text-xs text-slate-400 transition-colors hover:text-white"
 							>
 								Megnyitás új lapon ↗
 							</a>
@@ -114,7 +116,7 @@
 							<a
 								href={selected.doc.url}
 								download={selected.doc.fileName}
-								class="inline-block rounded-lg bg-slate-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-500"
+								class="inline-flex min-h-11 items-center justify-center rounded-lg bg-slate-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-500"
 							>
 								⬇ {selected.info.label} letöltése
 							</a>

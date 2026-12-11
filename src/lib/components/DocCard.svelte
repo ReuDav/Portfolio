@@ -30,7 +30,7 @@
 		<p class="mt-1.5 text-xs leading-relaxed text-slate-400">{doc.subtitle}</p>
 	{/if}
 
-	<p class="mt-1 text-[0.7rem] text-slate-500">
+	<p class="mt-1 text-[0.75rem] text-slate-400">
 		{info.title}{size ? ` · ${size}` : ''}
 	</p>
 
@@ -38,7 +38,7 @@
 		<button
 			type="button"
 			onclick={() => onSelect(doc)}
-			class="flex-1 rounded-lg bg-slate-700 px-3 py-2 text-xs font-semibold text-slate-200 transition-colors hover:bg-slate-600"
+			class="flex min-h-11 flex-1 items-center justify-center rounded-lg bg-slate-700 px-3 py-2 text-sm font-semibold text-slate-100 transition-colors hover:bg-slate-600"
 		>
 			{isSelected ? '✓ Kiválasztva' : 'Kiválasztás'}
 		</button>
@@ -46,7 +46,7 @@
 		<a
 			href={doc.url}
 			download={doc.fileName}
-			class="flex flex-1 items-center justify-center gap-1 rounded-lg bg-slate-600 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-500"
+			class="flex min-h-11 flex-1 items-center justify-center gap-1 rounded-lg bg-slate-600 px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-slate-500"
 		>
 			<span aria-hidden="true">⬇</span> Letöltés ({info.label})
 		</a>

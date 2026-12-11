@@ -46,7 +46,7 @@
 		<p class="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">{description}</p>
 
 		{#if detail}
-			<p class="mt-2 text-xs text-slate-500 sm:text-sm">{detail}</p>
+			<p class="mt-2 text-xs text-slate-400 sm:text-sm">{detail}</p>
 		{/if}
 
 		<div class="mt-6 flex flex-col gap-2 sm:flex-row">
@@ -54,7 +54,7 @@
 				<button
 					type="button"
 					onclick={retry}
-					class="rounded-lg bg-slate-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-500"
+					class="min-h-11 rounded-lg bg-slate-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-500"
 				>
 					↻ Újrapróbálom
 				</button>
@@ -62,7 +62,7 @@
 
 			<a
 				href="/"
-				class="rounded-lg border border-slate-600 px-5 py-2.5 text-center text-sm font-semibold text-slate-200 transition-colors hover:border-slate-500 hover:text-white"
+				class="flex min-h-11 items-center justify-center rounded-lg border border-slate-500 px-5 py-2.5 text-center text-sm font-semibold text-slate-200 transition-colors hover:border-slate-400 hover:text-white"
 			>
 				Kezdőlap
 			</a>
