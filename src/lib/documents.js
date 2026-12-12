@@ -109,6 +109,29 @@ export function kindIcon(kind) {
 	return KIND_ICONS[kind] ?? FALLBACK_ICON;
 }
 
+/** A tananyagként megjelenő típusok: PDF és PowerPoint. */
+const MATERIAL_KINDS = new Set(['pdf', 'ppt']);
+
+/**
+ * Igaz, ha a fájl PDF vagy PowerPoint (ugyanaz a típuslogika, mint a jelvénynél).
+ * @param {any} doc
+ * @returns {boolean}
+ */
+export function isStudyMaterial(doc) {
+	return MATERIAL_KINDS.has(fileInfo(doc).kind);
+}
+
+/**
+ * Igaz, ha a tantárgynak van legalább egy PDF vagy PowerPoint fájlja.
+ * @param {any} subject
+ * @returns {boolean}
+ */
+export function hasStudyMaterial(subject) {
+	const docs = Array.isArray(subject?.documents) ? subject.documents : [];
+
+	return docs.some(isStudyMaterial);
+}
+
 /**
  * Emberi olvasásra szánt fájlméret (ha a DB-ben van adat).
  * @param {any} size

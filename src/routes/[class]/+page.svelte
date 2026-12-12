@@ -3,28 +3,17 @@
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import SubjectsGrid from '#lib/components/SubjectsGrid.svelte';
+	import { hasStudyMaterial } from '#lib/documents.js';
 
 	/** @type {{ data: { classData: any } }} */
 	let { data } = $props();
 
 	const classData = $derived(data.classData);
 
-	/**
-	 * Csak akkor van kártya, ha a tantárgyhoz tartozik PDF vagy PowerPoint fájl.
-	 * Az üres kártya („Hamarosan”) eddig foglalta a helyet.
-	 * @param {any} subject
-	 * @returns {boolean}
-	 */
-	function hasMaterial(subject) {
-		const docs = Array.isArray(subject?.documents) ? subject.documents : [];
-
-		return docs.some((/** @type {any} */ doc) =>
-			/\.(pdf|pptx?)$/i.test(String(doc?.fileName ?? doc?.url ?? ''))
-		);
-	}
-
+	// Üres kártya („Hamarosan”) nem jelenik meg: csak a PDF-es vagy
+	// PowerPointos tantárgyak maradnak, a típuslogika a documents.js-ben él.
 	const subjects = $derived(
-		(Array.isArray(classData?.subjects) ? classData.subjects : []).filter(hasMaterial)
+		(Array.isArray(classData?.subjects) ? classData.subjects : []).filter(hasStudyMaterial)
 	);
 	const documents = $derived(Array.isArray(classData?.documents) ? classData.documents : []);
 	const hasSubjects = $derived(subjects.length > 0);
