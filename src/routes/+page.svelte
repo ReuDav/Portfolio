@@ -32,11 +32,6 @@
 				class="group flex min-w-0 flex-col justify-between gap-4 rounded-xl border border-slate-700 bg-slate-800 p-5 transition-all hover:border-slate-500 hover:bg-slate-800/80 hover:shadow-xl sm:p-6"
 			>
 				<div class="flex items-center gap-3">
-					<span
-						class="shrink-0 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 font-mono text-lg text-slate-400"
-					>
-						{item.short}
-					</span>
 					<h2 class="min-w-0 text-xl font-bold leading-snug text-white break-words sm:text-2xl">
 						{item.name}
 					</h2>
