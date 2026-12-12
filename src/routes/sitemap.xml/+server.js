@@ -1,5 +1,6 @@
 import { CLASSES } from '#lib/classes.js';
 import { fetchClass } from '#lib/api.js';
+import { hasStudyMaterial } from '#lib/documents.js';
 import { siteOrigin } from '#lib/origin.js';
 
 /**
@@ -50,7 +51,11 @@ export async function GET({ fetch, url }) {
 	for (const { item, classData } of classes) {
 		entries.push({ loc: `${origin}/${item.slug}`, priority: '0.8' });
 
-		const subjects = Array.isArray(classData?.subjects) ? classData.subjects : [];
+		// Csak azokra a tantárgyakra mutatunk, amelyeknek van PDF vagy PowerPoint
+		// fájlja: a kártya is csak ezeket listázza, az üres oldal vékony tartalom.
+		const subjects = (Array.isArray(classData?.subjects) ? classData.subjects : []).filter(
+			hasStudyMaterial
+		);
 
 		for (const subject of subjects) {
 			if (!subject?.slug) {
