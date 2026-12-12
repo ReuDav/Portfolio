@@ -1,5 +1,6 @@
 <script>
 	import { afterNavigate } from '$app/navigation';
+	import { page } from '$app/state';
 	import { CLASSES } from '#lib/classes.js';
 	import { resetPageReports } from '#lib/monitoring.js';
 	import '../app.css';
@@ -28,6 +29,9 @@
 
 	let isMenuOpen = $state(false);
 
+	// Az első útvonalszegmens az évfolyam slugja (pl. /9/programozas -> "9").
+	const activeSlug = $derived(page.url.pathname.split('/')[1] ?? '');
+
 	function closeMenu() {
 		isMenuOpen = false;
 	}
@@ -55,6 +59,16 @@
 </svelte:head>
 
 <div class="flex min-h-screen flex-col bg-slate-900 font-sans text-slate-200 antialiased">
+	<!-- UGRÁS A TARTALOMRA
+	     Az első Tab a fejléc linkjei helyett ide visz, így a billentyűzetes
+	     felhasználó nem kényszerül az egész menü végigtabolására. -->
+	<a
+		href="#main-content"
+		class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-slate-100 focus:px-4 focus:py-3 focus:text-base focus:font-semibold focus:text-slate-900"
+	>
+		Ugrás a tartalomra
+	</a>
+
 	<!-- FEJLÉC -->
 	<header class="sticky top-0 z-50 w-full border-b border-slate-700 bg-slate-800">
 		<div
@@ -75,7 +89,8 @@
 				{#each CLASSES as item (item.slug)}
 					<a
 						href={`/${item.slug}`}
-						class="whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-slate-700 hover:text-white lg:px-3"
+						aria-current={activeSlug === item.slug ? 'page' : undefined}
+						class="whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-slate-700 hover:text-white aria-[current=page]:bg-slate-700 aria-[current=page]:text-white lg:px-3"
 					>
 						{item.name}
 					</a>
@@ -85,7 +100,7 @@
 			<!-- HAMBURGER GOMB (MOBIL) -->
 			<button
 				type="button"
-				class="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg p-2 text-slate-300 transition-colors hover:bg-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 md:hidden"
+				class="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg p-2 text-slate-300 transition-colors hover:bg-slate-700 md:hidden"
 				onclick={() => (isMenuOpen = !isMenuOpen)}
 				aria-label="Menü kapcsolása"
 				aria-expanded={isMenuOpen}
@@ -132,7 +147,8 @@
 							<a
 								href={`/${item.slug}`}
 								onclick={closeMenu}
-								class="block rounded-md px-3 py-2.5 text-base font-medium text-slate-300 transition-colors hover:bg-slate-700 hover:text-white"
+								aria-current={activeSlug === item.slug ? 'page' : undefined}
+								class="block rounded-md px-3 py-2.5 text-base font-medium text-slate-300 transition-colors hover:bg-slate-700 hover:text-white aria-[current=page]:bg-slate-700 aria-[current=page]:text-white"
 							>
 								{item.name}
 							</a>
@@ -144,7 +160,11 @@
 	</header>
 
 	<!-- TARTALOM -->
-	<main class="mx-auto w-full max-w-[1800px] flex-1 px-3 py-4 sm:px-6 sm:py-6 lg:px-8 lg:py-8">
+	<main
+		id="main-content"
+		tabindex="-1"
+		class="mx-auto w-full max-w-[1800px] flex-1 px-3 py-4 focus-visible:outline-none sm:px-6 sm:py-6 lg:px-8 lg:py-8"
+	>
 		{@render children?.()}
 	</main>
 

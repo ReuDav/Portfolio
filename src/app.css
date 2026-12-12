@@ -105,4 +105,18 @@
 	p {
 		text-wrap: pretty;
 	}
+
+	/*
+	 * Látható fókuszjelzés minden linken és gombon (fejléc, kártyák, dokumentum-
+	 * lista). Alapból a böngésző kerete eltűnik a sötét háttéren, ezért világos,
+	 * 3 px-es keretet adunk, 2 px réssel. Csak `:focus-visible`-re, tehát
+	 * egérkattintásnál nem jelenik meg.
+	 */
+	a:focus-visible,
+	button:focus-visible,
+	summary:focus-visible,
+	[tabindex]:focus-visible {
+		outline: 3px solid #e2e8f0;
+		outline-offset: 2px;
+	}
 }
