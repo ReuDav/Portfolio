@@ -10,12 +10,6 @@
 
 <div class="flex flex-col gap-6 sm:gap-8">
 	<header class="border-b border-slate-700 pb-5 sm:pb-6">
-		<span
-			class="mb-2 inline-block rounded-full border border-slate-700 bg-slate-800 px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-wider text-slate-300 sm:px-3 sm:text-xs"
-		>
-			Informatika
-		</span>
-
 		<h1 class="text-2xl font-extrabold leading-tight text-white sm:text-3xl lg:text-4xl">
 			Üdvözöllek a Legyél Informatikus weboldalán! :)
 		</h1>

@@ -8,7 +8,24 @@
 	let { data } = $props();
 
 	const classData = $derived(data.classData);
-	const subjects = $derived(Array.isArray(classData?.subjects) ? classData.subjects : []);
+
+	/**
+	 * Csak akkor van kártya, ha a tantárgyhoz tartozik PDF vagy PowerPoint fájl.
+	 * Az üres kártya („Hamarosan”) eddig foglalta a helyet.
+	 * @param {any} subject
+	 * @returns {boolean}
+	 */
+	function hasMaterial(subject) {
+		const docs = Array.isArray(subject?.documents) ? subject.documents : [];
+
+		return docs.some((/** @type {any} */ doc) =>
+			/\.(pdf|pptx?)$/i.test(String(doc?.fileName ?? doc?.url ?? ''))
+		);
+	}
+
+	const subjects = $derived(
+		(Array.isArray(classData?.subjects) ? classData.subjects : []).filter(hasMaterial)
+	);
 	const documents = $derived(Array.isArray(classData?.documents) ? classData.documents : []);
 	const hasSubjects = $derived(subjects.length > 0);
 	const hasDocuments = $derived(documents.length > 0);
