@@ -25,11 +25,7 @@
 	}
 </script>
 
-{#if documents.length === 0}
-	<div class="rounded-xl border border-slate-700 bg-slate-800/60 p-6 text-center text-slate-400 sm:p-8">
-		Hamarosan érkeznek a tananyagok…
-	</div>
-{:else}
+{#if documents.length > 0}
 	<div class="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-12 lg:items-start">
 		<!-- DOKUMENTUMLISTA -->
 		<section class="min-w-0 lg:col-span-5">
