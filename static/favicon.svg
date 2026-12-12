@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Legy&eacute;l Informatikus">
+	<title>Legy&eacute;l Informatikus</title>
+	<rect width="64" height="64" rx="10" fill="#1e293b"/>
+	<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+		<path d="M24 20 14 32l10 12" stroke="#94a3b8"/>
+		<path d="M40 20l10 12-10 12" stroke="#94a3b8"/>
+		<path d="M36 18l-8 28" stroke="#e2e8f0"/>
+	</g>
+</svg>

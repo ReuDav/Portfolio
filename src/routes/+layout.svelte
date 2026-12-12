@@ -1,6 +1,5 @@
 <script>
 	import { afterNavigate } from '$app/navigation';
-	import favicon from '#lib/assets/favicon.svg';
 	import { CLASSES } from '#lib/classes.js';
 	import { resetPageReports } from '#lib/monitoring.js';
 	import '../app.css';
@@ -35,7 +34,8 @@
 </script>
 
 <svelte:head>
-	<link rel="icon" href={favicon} />
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
 	<link rel="preconnect" href="https://api.legyelinformatikus.hu" />
 	<!-- A leggyakrabban használt betűtípus-változatok előtöltése (kevesebb villanás). -->
 	<link
