@@ -10,14 +10,12 @@
 
 	const classData = $derived(data.classData);
 
-	// Üres kártya („Hamarosan”) nem jelenik meg: csak a PDF-es vagy
-	// PowerPointos tantárgyak maradnak, a típuslogika a documents.js-ben él.
+	// Üres kártya nem jelenik meg: csak PDF-es vagy PowerPointos tantárgy marad.
 	const subjects = $derived(
 		(Array.isArray(classData?.subjects) ? classData.subjects : []).filter(hasStudyMaterial)
 	);
 	const documents = $derived(Array.isArray(classData?.documents) ? classData.documents : []);
 	const hasSubjects = $derived(subjects.length > 0);
-	const hasDocuments = $derived(documents.length > 0);
 </script>
 
 <Seo title={classData.name} description={classData.subtitle} />
@@ -30,18 +28,16 @@
 		<SubjectsGrid classSlug={classData.slug} {subjects} />
 	{/if}
 
-	{#if hasDocuments}
+	{#if documents.length > 0}
 		<DocViewer {documents} />
 	{:else if !hasSubjects}
 		<!-- Nincs egyetlen megjeleníthető anyag sem: rövid, szándékos üres állapot. -->
-		<section
-			class="mx-auto w-full max-w-2xl rounded-xl border border-slate-700 bg-slate-800/60 px-5 py-10 text-center sm:px-8 sm:py-14"
+		<div
+			class="mx-auto w-full max-w-2xl rounded-xl border border-slate-700 bg-slate-800/60 px-5 py-10 text-center sm:py-14"
 		>
 			<span aria-hidden="true" class="text-4xl sm:text-5xl">📚</span>
 
-			<h2 class="mt-4 text-xl font-bold text-white sm:text-2xl">
-				Hamarosan érkeznek a tananyagok
-			</h2>
+			<h2 class="mt-4 text-xl font-bold text-white sm:text-2xl">Hamarosan érkeznek a tananyagok</h2>
 
 			<p class="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-slate-400 sm:text-base">
 				Erre az évfolyamra még készülnek a segédanyagok. Addig nézd meg a korábbi évfolyamok
@@ -54,6 +50,6 @@
 			>
 				Évfolyamok böngészése
 			</a>
-		</section>
+		</div>
 	{/if}
 </div>
