@@ -486,7 +486,7 @@
 
 .page-title {
 	font-family: var(--font-display);
-	font-size: clamp(2.5rem, 6vw, 5rem);
+	font-size: clamp(2rem, 6vw, 5rem);
 	font-weight: 600;
 	line-height: 1;
 	letter-spacing: normal;
@@ -594,6 +594,20 @@
 	font-size: 1rem;
 	line-height: 1.55;
 	color: var(--muted);
+}
+
+/* Nagyon keskeny kijelzőn (pl. 280px) a „3 tananyag →” a név alá kerül,
+   különben a hosszú tantárgynév egy pár betű széles oszlopba szorulna. */
+@media (max-width: 24rem) {
+	.index-row {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.5rem 0;
+	}
+
+	.index-row-aside {
+		grid-column: 1 / -1;
+		justify-content: space-between;
+	}
 }
 
 .index-row:hover .index-row-name,

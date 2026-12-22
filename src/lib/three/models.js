@@ -17,7 +17,8 @@ const PYTHON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
 
 const COLORS = {
 	orange: 0xff8a3d,
-	pythonBlue: 0x4b8bbe,
+	// A Python logó hivatalos színei.
+	pythonBlue: 0x3776ab,
 	pythonYellow: 0xffd43b,
 	indigo: 0x7c8cff,
 	metal: 0x9d9388,
@@ -27,19 +28,23 @@ const COLORS = {
 	led: 0xff8a3d
 };
 
-/** @param {number} color */
-function material(color) {
-	return new THREE.MeshStandardMaterial({ color, roughness: 0.38, metalness: 0.18 });
+/**
+ * @param {number} color
+ * @param {Partial<THREE.MeshStandardMaterialParameters>} [options]
+ */
+function material(color, options = {}) {
+	return new THREE.MeshStandardMaterial({ color, roughness: 0.38, metalness: 0.18, ...options });
 }
 
 /**
  * @param {THREE.BufferGeometry} geometry
  * @param {number} color
  * @param {number[]} [pos]
+ * @param {Partial<THREE.MeshStandardMaterialParameters>} [options]
  * @returns {THREE.Mesh}
  */
-function mesh(geometry, color, pos = [0, 0, 0]) {
-	const m = new THREE.Mesh(geometry, material(color));
+function mesh(geometry, color, pos = [0, 0, 0], options = {}) {
+	const m = new THREE.Mesh(geometry, material(color, options));
 	m.position.set(pos[0], pos[1], pos[2]);
 	return m;
 }
@@ -181,7 +186,7 @@ function buildPython() {
 	const data = loader.parse(PYTHON_SVG);
 
 	for (const path of data.paths) {
-		const shapes = SVGLoader.createShapes(path);
+		const shapes = path.toShapes();
 		for (const shape of shapes) {
 			const geometry = new THREE.ExtrudeGeometry(shape, {
 				depth: 0.38,
@@ -191,13 +196,20 @@ function buildPython() {
 				bevelSegments: 2,
 				curveSegments: 6
 			});
-			// SVG koordináta: a felső kígyó (kék) balra esik, az alsó (sárga) jobbra.
+			// Az SVG-ban a bal oldali kígyó a kék (felül), a jobb oldali a sárga (alul).
 			const points = shape.getPoints(8);
 			let cx = 0;
 			for (const p of points) cx += p.x;
 			cx /= Math.max(1, points.length);
-			const piece = mesh(geometry, cx < 12 ? COLORS.pythonBlue : COLORS.pythonYellow);
-			// SVGLoader lefelé növeli az y-t és a 24-es doboz közepén áll: középre húzzuk.
+			const piece = mesh(
+				geometry,
+				cx < 12 ? COLORS.pythonBlue : COLORS.pythonYellow,
+				[0, 0, 0],
+				// Fém nélküli, matt felület: a színek közel maradnak a hivataloshoz.
+				{ roughness: 0.62, metalness: 0 }
+			);
+			// Az SVGLoader y tengelye felfelé mutat, ezért tükrözzük és a 24-es
+			// doboz közepére toljuk (a mélységet is középre).
 			piece.scale.y = -1;
 			piece.position.set(-12, -12, -0.19);
 			group.add(piece);
@@ -302,7 +314,7 @@ function buildMoon() {
 	const crescent = mesh(geometry, COLORS.gold);
 	const group = new THREE.Group();
 	group.add(crescent);
-	// Kicsit elforgatva, hogy a sarló nyílása a néző felé forduljon.
+	// Kicsit megdöntve, hogy a sarló ne álljon teljesen függőlegesen.
 	group.rotation.z = -0.35;
 	return group;
 }
@@ -404,7 +416,9 @@ export function createModel(canvas, kind) {
 	const model = build();
 
 	// A modellt egy egységes méretre húzzuk, hogy minden canvas ugyanúgy nézzen ki.
-	const box = new THREE.Box3().setFromObject(model);
+	// Pontos (precise) befoglaló kell: a döntött félhold laza Box3-cal kisebbnek
+	// és elcsúszottnak látszana.
+	const box = new THREE.Box3().setFromObject(model, true);
 	const size = box.getSize(new THREE.Vector3());
 	const center = box.getCenter(new THREE.Vector3());
 	const maxSide = Math.max(size.x, size.y, size.z) || 1;
