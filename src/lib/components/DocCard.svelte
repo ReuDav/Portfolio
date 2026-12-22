@@ -3,7 +3,7 @@
 	 * Egy dokumentum a bal oldali listában: típus, cím, felirat, műveletek.
 	 * @type {{
 	 *   doc: any,
-	 *   info: { label: string, title: string, badgeClass: string },
+	 *   info: { label: string, kind: string, title: string, badgeClass: string },
 	 *   size: string,
 	 *   isSelected: boolean,
 	 *   onSelect: (doc: any) => void
@@ -14,7 +14,7 @@
 
 <li class="doc-item" data-selected={isSelected}>
 	<div class="doc-head">
-		<span class="doc-kind">{info.label}</span>
+		<span class="doc-kind doc-kind-{info.kind}">{info.label}</span>
 		<h3 class="doc-title">{doc.title}</h3>
 	</div>
 

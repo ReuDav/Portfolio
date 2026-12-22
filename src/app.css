@@ -634,6 +634,63 @@
 	color: var(--muted);
 }
 
+/* Szűrő váltó: Mind / PDF / PPTX. */
+.doc-filter {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 0.125rem;
+	margin-bottom: 0.75rem;
+	padding: 0.1875rem;
+	border: 1px solid var(--line);
+	border-radius: 0.375rem;
+}
+
+.doc-filter-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	min-height: 2.5rem;
+	padding: 0.25rem 0.75rem;
+	border: 0;
+	border-radius: 0.25rem;
+	background: none;
+	color: var(--muted);
+	font: inherit;
+	font-size: 0.875rem;
+	font-weight: 600;
+	white-space: nowrap;
+	cursor: pointer;
+	transition:
+		background-color 160ms ease-out,
+		color 160ms ease-out;
+}
+
+.doc-filter-btn:hover {
+	color: var(--fg);
+}
+
+.doc-filter-btn[aria-pressed='true'] {
+	background: var(--accent);
+	color: var(--accent-fg);
+}
+
+.doc-filter-btn[aria-pressed='true']:focus-visible {
+	outline-color: var(--fg);
+}
+
+.doc-filter-count {
+	font-size: 0.75rem;
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+	opacity: 0.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.doc-filter-btn {
+		transition: none;
+	}
+}
+
 .doc-list {
 	margin: 0;
 	padding: 0;
@@ -658,15 +715,48 @@
 
 .doc-head {
 	display: flex;
-	align-items: baseline;
+	align-items: flex-start;
 	gap: 0.75rem;
 }
 
+/* Fájltípus-jelvény: tömör színű címke, hogy a PDF és a PPTX már messziről
+   megkülönböztethető legyen. A fehér szöveg mindkét témában jó kontrasztú. */
 .doc-kind {
+	display: inline-flex;
 	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	min-width: 3.25rem;
+	padding: 0.22rem 0.5rem;
+	border-radius: 0.25rem;
+	background: var(--kind-bg, #4b5563);
+	color: #ffffff;
 	font-size: 0.75rem;
-	font-weight: 600;
-	color: var(--muted);
+	font-weight: 700;
+	line-height: 1.25;
+	letter-spacing: 0.05em;
+	font-variant-numeric: tabular-nums;
+}
+
+.doc-kind-pdf {
+	--kind-bg: #b3261e;
+}
+
+.doc-kind-ppt {
+	--kind-bg: #a05200;
+}
+
+.doc-kind-doc {
+	--kind-bg: #1e40af;
+}
+
+.doc-kind-sheet {
+	--kind-bg: #065f46;
+}
+
+.doc-kind-text,
+.doc-kind-other {
+	--kind-bg: #4b5563;
 }
 
 .doc-title {

@@ -1,6 +1,6 @@
 <script>
 	import ModelSpin from '#lib/components/ModelSpin.svelte';
-	import { SUBJECT_MODELS } from '#lib/three/models.js';
+	import { SUBJECT_MODELS } from '#lib/model-map.js';
 
 	/** @type {{ classSlug?: string, subjects?: any[] }} */
 	let { classSlug = '', subjects = [] } = $props();

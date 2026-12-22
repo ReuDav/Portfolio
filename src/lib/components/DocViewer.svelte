@@ -9,6 +9,9 @@
 	/** @type {string | null} */
 	let selectedSlug = $state(null);
 
+	/** @type {'all' | 'pdf' | 'ppt'} */
+	let filter = $state('all');
+
 	// A nagy fájlokat csak kattintásra töltjük be: így a kezdeti oldal gyors marad,
 	// és a beágyazott nézegető nem tolja el a layoutot (CLS).
 	let embedRequested = $state(false);
@@ -16,11 +19,41 @@
 	/** A típuslogika dokumentumonként egyszer fut le, nem kártyánként újra. */
 	const rows = $derived(documents.map(documentView));
 
-	const selected = $derived(rows.find((row) => row.doc.slug === selectedSlug) ?? rows[0] ?? null);
+	const counts = $derived({
+		all: rows.length,
+		pdf: rows.filter((row) => row.info.kind === 'pdf').length,
+		ppt: rows.filter((row) => row.info.kind === 'ppt').length
+	});
+
+	// A szűrő csak akkor jelenik meg, ha van mit szűrni: PDF és PowerPoint is van.
+	const canFilter = $derived(counts.pdf > 0 && counts.ppt > 0);
+
+	const filteredRows = $derived(
+		filter === 'all' ? rows : rows.filter((row) => row.info.kind === filter)
+	);
+
+	const selected = $derived(
+		filteredRows.find((row) => row.doc.slug === selectedSlug) ?? filteredRows[0] ?? null
+	);
+
+	const FILTERS = /** @type {const} */ ([
+		{ value: 'all', label: 'Mind' },
+		{ value: 'pdf', label: 'PDF' },
+		{ value: 'ppt', label: 'PPTX' }
+	]);
 
 	/** @param {any} doc */
 	function select(doc) {
 		selectedSlug = doc.slug;
+		embedRequested = false;
+	}
+
+	/** @param {'all' | 'pdf' | 'ppt'} next */
+	function setFilter(next) {
+		if (filter === next) return;
+		filter = next;
+		// Az új szűrt lista első anyaga legyen megnyitva.
+		selectedSlug = null;
 		embedRequested = false;
 	}
 </script>
@@ -29,10 +62,26 @@
 	<div class="viewer-grid">
 		<!-- DOKUMENTUMLISTA -->
 		<section>
-			<h2 class="viewer-heading">Elérhető tananyagok ({documents.length})</h2>
+			<h2 class="viewer-heading">Elérhető tananyagok ({filteredRows.length})</h2>
+
+			{#if canFilter}
+				<div class="doc-filter" role="group" aria-label="Szűrés fájltípus szerint">
+					{#each FILTERS as item (item.value)}
+						<button
+							type="button"
+							class="doc-filter-btn"
+							aria-pressed={filter === item.value}
+							onclick={() => setFilter(item.value)}
+						>
+							{item.label}
+							<span class="doc-filter-count">{counts[item.value]}</span>
+						</button>
+					{/each}
+				</div>
+			{/if}
 
 			<ul class="doc-list">
-				{#each rows as row (row.doc.slug)}
+				{#each filteredRows as row (row.doc.slug)}
 					<DocCard
 						doc={row.doc}
 						info={row.info}

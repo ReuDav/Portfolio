@@ -2,7 +2,7 @@
 	import { CLASSES } from '#lib/classes.js';
 	import ModelSpin from '#lib/components/ModelSpin.svelte';
 	import Seo from '#lib/components/Seo.svelte';
-	import { CLASS_MODELS } from '#lib/three/models.js';
+	import { CLASS_MODELS } from '#lib/model-map.js';
 </script>
 
 <Seo

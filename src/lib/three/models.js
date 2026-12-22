@@ -317,28 +317,6 @@ const BUILDERS = {
 	moon: buildMoon
 };
 
-/** Évfolyam slug -> modell. */
-/** @type {Record<string, string>} */
-export const CLASS_MODELS = {
-	'9': 'code',
-	'10': 'python',
-	'11': 'database',
-	'12': 'router',
-	esti: 'moon'
-};
-
-/** Tantárgy slug -> modell. */
-/** @type {Record<string, string>} */
-export const SUBJECT_MODELS = {
-	digitalis_kultura: 'computer'
-};
-
-/** A modell nevét adja az évfolyam vagy a tantárgy slugjából. */
-/** @param {string} slug */
-export function modelFor(slug) {
-	return CLASS_MODELS[slug] ?? SUBJECT_MODELS[slug] ?? null;
-}
-
 /* --------------------------------------------------------------------------
  * Megosztott renderelő: egyetlen WebGL kontextus rajzol minden modellre,
  * a kész képet minden saját 2D canvasára másoljuk. Így 5 modell is csak
