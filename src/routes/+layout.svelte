@@ -1,6 +1,7 @@
 <script>
 	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
+	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
 	import { CLASSES } from '#lib/classes.js';
 	import { resetPageReports } from '#lib/monitoring.js';
 	import '../app.css';
@@ -32,6 +33,9 @@
 	// Az első útvonalszegmens az évfolyam slugja (pl. /9/programozas -> "9").
 	const activeSlug = $derived(page.url.pathname.split('/')[1] ?? '');
 
+	// A kezdőlap teljes szélességű, a többi oldal középre zárt oszlopban áll.
+	const isHome = $derived(page.url.pathname === '/');
+
 	function closeMenu() {
 		isMenuOpen = false;
 	}
@@ -42,65 +46,99 @@
 	<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
 	<link rel="preconnect" href="https://api.legyelinformatikus.hu" />
 	<!-- A leggyakrabban használt betűtípus-változatok előtöltése (kevesebb villanás). -->
-	<link
-		rel="preload"
-		href="/fonts/ubuntu-400-latin.woff2"
-		as="font"
-		type="font/woff2"
-		crossorigin="anonymous"
-	/>
-	<link
-		rel="preload"
-		href="/fonts/ubuntu-400-latin-ext.woff2"
-		as="font"
-		type="font/woff2"
-		crossorigin="anonymous"
-	/>
+	{#if isHome}
+		<link
+			rel="preload"
+			href="/fonts/fraunces-latin.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin="anonymous"
+		/>
+		<link
+			rel="preload"
+			href="/fonts/fraunces-latin-ext.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin="anonymous"
+		/>
+		<link
+			rel="preload"
+			href="/fonts/archivo-latin.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin="anonymous"
+		/>
+		<link
+			rel="preload"
+			href="/fonts/archivo-latin-ext.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin="anonymous"
+		/>
+	{:else}
+		<link
+			rel="preload"
+			href="/fonts/ubuntu-400-latin.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin="anonymous"
+		/>
+		<link
+			rel="preload"
+			href="/fonts/ubuntu-400-latin-ext.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin="anonymous"
+		/>
+	{/if}
 </svelte:head>
 
-<div class="flex min-h-screen flex-col bg-slate-900 font-sans text-slate-200 antialiased">
+<div class="site-shell">
 	<!-- UGRÁS A TARTALOMRA
 	     Az első Tab a fejléc linkjei helyett ide visz, így a billentyűzetes
 	     felhasználó nem kényszerül az egész menü végigtabolására. -->
 	<a
 		href="#main-content"
-		class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-slate-100 focus:px-4 focus:py-3 focus:text-base focus:font-semibold focus:text-slate-900"
+		class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-[var(--bg)] focus:px-4 focus:py-3 focus:text-base focus:font-semibold focus:text-[var(--fg)]"
 	>
 		Ugrás a tartalomra
 	</a>
 
 	<!-- FEJLÉC -->
-	<header class="sticky top-0 z-50 w-full border-b border-slate-700 bg-slate-800">
+	<header class="site-header sticky top-0 z-50 w-full">
 		<div
-			class="mx-auto flex h-14 w-full max-w-[1800px] items-center justify-between gap-2 px-3 sm:h-16 sm:px-6 lg:px-8"
+			class="site-header-inner mx-auto flex h-14 w-full max-w-[82rem] items-center justify-between gap-2 sm:h-16"
 		>
 			<!-- LOGO -->
 			<a
 				href="/"
 				onclick={closeMenu}
-				class="flex min-w-0 items-center gap-2 font-bold tracking-tight text-white transition-colors hover:text-slate-100"
+				class="site-brand flex min-w-0 items-center gap-2"
 			>
-				<span class="shrink-0 font-mono text-slate-400">&lt;/&gt;</span>
-				<span class="truncate text-base sm:text-lg">Legyél Informatikus!</span>
+				<span class="site-brand-mark shrink-0">&lt;/&gt;</span>
+				<span class="truncate">Legyél Informatikus!</span>
 			</a>
 
-			<!-- ASZTALI NAVIGÁCIÓ -->
-			<nav class="hidden items-center gap-0.5 md:flex" aria-label="Fő navigáció">
+			<!-- JOBB OLDAL: asztali navigáció, téma váltó, mobil menü gomb -->
+			<div class="flex items-center gap-1">
+				<nav class="hidden items-center gap-0.5 md:flex" aria-label="Fő navigáció">
 				{#each CLASSES as item (item.slug)}
 					<a
 						href={`/${item.slug}`}
 						aria-current={activeSlug === item.slug ? 'page' : undefined}
-						class="whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-slate-700 hover:text-white aria-[current=page]:bg-slate-700 aria-[current=page]:text-white lg:px-3"
+						class="site-nav-link whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium lg:px-3"
 					>
 						{item.name}
 					</a>
 				{/each}
-			</nav>
+				</nav>
 
-			<!-- HAMBURGER GOMB (MOBIL) -->
+				<ThemeToggle />
+
+				<!-- HAMBURGER GOMB (MOBIL) -->
 			<button
 				type="button"
-				class="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg p-2 text-slate-300 transition-colors hover:bg-slate-700 md:hidden"
+				class="site-menu-button inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg p-2 md:hidden"
 				onclick={() => (isMenuOpen = !isMenuOpen)}
 				aria-label="Menü kapcsolása"
 				aria-expanded={isMenuOpen}
@@ -123,7 +161,8 @@
 						/>
 					{/if}
 				</svg>
-			</button>
+				</button>
+			</div>
 		</div>
 
 		<!--
@@ -134,21 +173,21 @@
 			képernyőolvasó.
 		-->
 		<div
-			class="grid overflow-hidden bg-slate-800 transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none md:hidden {isMenuOpen
-				? 'grid-rows-[1fr] border-t border-slate-700 opacity-100'
+			class="site-mobile-panel site-header-inner grid overflow-hidden transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none md:hidden {isMenuOpen
+				? 'grid-rows-[1fr] border-t opacity-100'
 				: 'grid-rows-[0fr] opacity-0'}"
 			inert={!isMenuOpen}
 			aria-hidden={!isMenuOpen}
 		>
 			<nav id="mobile-menu" class="min-h-0 md:hidden" aria-label="Mobil navigáció">
-				<ul class="flex flex-col gap-1 px-3 pt-2 pb-3">
+				<ul class="flex flex-col gap-1 pt-2 pb-3">
 					{#each CLASSES as item (item.slug)}
 						<li>
 							<a
 								href={`/${item.slug}`}
 								onclick={closeMenu}
 								aria-current={activeSlug === item.slug ? 'page' : undefined}
-								class="block rounded-md px-3 py-2.5 text-base font-medium text-slate-300 transition-colors hover:bg-slate-700 hover:text-white aria-[current=page]:bg-slate-700 aria-[current=page]:text-white"
+								class="site-nav-link block rounded-md px-3 py-2.5 text-base font-medium"
 							>
 								{item.name}
 							</a>
@@ -163,15 +202,15 @@
 	<main
 		id="main-content"
 		tabindex="-1"
-		class="mx-auto w-full max-w-[1800px] flex-1 px-3 py-4 focus-visible:outline-none sm:px-6 sm:py-6 lg:px-8 lg:py-8"
+		class="w-full flex-1 focus-visible:outline-none {isHome
+			? ''
+			: 'mx-auto max-w-[82rem] px-[clamp(1.25rem,5vw,4.5rem)] py-10 sm:py-14'}"
 	>
 		{@render children?.()}
 	</main>
 
 	<!-- LÁBLÉC -->
-	<footer
-		class="border-t border-slate-700 bg-slate-800 px-3 py-5 text-center text-xs text-slate-400 sm:text-sm"
-	>
+	<footer class="site-footer px-3 py-8 text-center text-xs sm:text-sm">
 		<p>&copy; {new Date().getFullYear()} Legyél Informatikus. Minden jog fenntartva.</p>
 	</footer>
 </div>

@@ -13,12 +13,14 @@
 	let { icon, title, text, meta = '', children } = $props();
 </script>
 
-<div class="flex h-full flex-col items-center justify-center gap-4 p-6 text-center sm:p-8">
-	<span aria-hidden="true" class="text-4xl sm:text-5xl">{icon}</span>
-	<h3 class="text-lg font-bold text-white sm:text-xl">{title}</h3>
-	<p class="max-w-sm text-sm text-slate-400">{text}</p>
+<div class="viewer-panel">
+	<span aria-hidden="true" class="viewer-icon">{icon}</span>
+	<h3 class="viewer-title">{title}</h3>
+	<p class="viewer-text">{text}</p>
 	{#if meta}
-		<p class="text-xs text-slate-400">{meta}</p>
+		<p class="viewer-meta">{meta}</p>
 	{/if}
-	{@render children?.()}
+	<div class="viewer-actions">
+		{@render children?.()}
+	</div>
 </div>

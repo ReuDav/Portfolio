@@ -26,14 +26,12 @@
 </script>
 
 {#if documents.length > 0}
-	<div class="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-12 lg:items-start">
+	<div class="viewer-grid">
 		<!-- DOKUMENTUMLISTA -->
-		<section class="min-w-0 lg:col-span-5">
-			<h2 class="mb-3 text-base font-semibold text-slate-200 sm:text-lg">
-				Elérhető tananyagok ({documents.length})
-			</h2>
+		<section>
+			<h2 class="viewer-heading">Elérhető tananyagok ({documents.length})</h2>
 
-			<ul class="flex flex-col gap-3">
+			<ul class="doc-list">
 				{#each rows as row (row.doc.slug)}
 					<DocCard
 						doc={row.doc}
@@ -47,14 +45,11 @@
 		</section>
 
 		<!-- NÉZŐKE -->
-		<section class="min-w-0 lg:col-span-7 lg:sticky lg:top-20">
-			<div class="overflow-hidden rounded-xl border border-slate-700 bg-slate-800 shadow-2xl">
-				<div
-					class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 bg-slate-900/80 px-3 py-2.5 text-xs sm:text-sm"
-				>
-					<p class="min-w-0 truncate text-slate-300">
-						<span class="text-slate-400">Megnyitva:</span>
-						<strong class="ml-1 text-white">{selected?.doc.title}</strong>
+		<section class="viewer-sticky">
+			<div class="viewer">
+				<div class="viewer-bar">
+					<p class="viewer-bar-title">
+						Megnyitva: <strong>{selected?.doc.title}</strong>
 					</p>
 
 					{#if selected?.doc.url}
@@ -62,16 +57,14 @@
 							href={selected.doc.url}
 							target="_blank"
 							rel="noopener noreferrer"
-							class="inline-flex min-h-11 shrink-0 items-center gap-1 text-xs text-slate-400 transition-colors hover:text-white"
+							class="viewer-link"
 						>
 							Új lapon ↗
 						</a>
 					{/if}
 				</div>
 
-				<div
-					class="h-[min(65vh,760px)] min-h-[300px] w-full bg-slate-950 sm:h-[min(75vh,760px)] sm:min-h-[320px]"
-				>
+				<div class="viewer-stage">
 					{#if selected && selected.info.kind === 'pdf' && embedRequested}
 						<iframe
 							src={selected.doc.url}
@@ -87,7 +80,7 @@
 							<button
 								type="button"
 								onclick={() => (embedRequested = true)}
-								class="inline-flex min-h-11 items-center justify-center rounded-lg bg-slate-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-500"
+								class="btn-accent"
 							>
 								▶ Megnyitás a nézegetőben
 							</button>
@@ -95,7 +88,7 @@
 								href={selected.doc.url}
 								target="_blank"
 								rel="noopener noreferrer"
-								class="inline-flex min-h-11 items-center text-xs text-slate-400 transition-colors hover:text-white"
+								class="viewer-link"
 							>
 								Megnyitás új lapon ↗
 							</a>
@@ -112,7 +105,7 @@
 							<a
 								href={selected.doc.url}
 								download={selected.doc.fileName}
-								class="inline-flex min-h-11 items-center justify-center rounded-lg bg-slate-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-500"
+								class="btn-accent"
 							>
 								⬇ {selected.info.label} letöltése
 							</a>

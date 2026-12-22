@@ -1,6 +1,8 @@
 <script>
 	import { CLASSES } from '#lib/classes.js';
+	import ModelSpin from '#lib/components/ModelSpin.svelte';
 	import Seo from '#lib/components/Seo.svelte';
+	import { CLASS_MODELS } from '#lib/three/models.js';
 </script>
 
 <Seo
@@ -8,36 +10,39 @@
 	description="Informatikai segédanyagok, tananyagok és diasorok évfolyamokra bontva."
 />
 
-<div class="flex flex-col gap-6 sm:gap-8">
-	<header class="border-b border-slate-700 pb-5 sm:pb-6">
-		<h1 class="text-2xl font-extrabold leading-tight text-white sm:text-3xl lg:text-4xl">
-			Üdvözöllek a Legyél Informatikus weboldalán! :)
-		</h1>
+<div class="home">
+	<!-- FŐCÍM: egyetlen fókuszpont, a nagy serif felirat, alatta a magyarázat. -->
+	<section class="home-hero">
+		<div class="home-hero-inner">
+			<h1 class="home-title">
+				<span class="home-title-first">Legyél</span>
+				<span class="home-title-mark">Informatikus</span>
+			</h1>
 
-		<p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-400 sm:text-base">
-			Itt mindenféle informatikai segédanyagot megtalálsz!
-		</p>
-	</header>
+			<p class="home-lead">
+				Informatikai segédanyagok és tananyagok, PDF-ben és diasorban, évfolyamra és tantárgyra
+				bontva.
+			</p>
+		</div>
+	</section>
 
-	<section class="grid grid-cols-1 gap-4 sm:gap-6 sm:grid-cols-2 xl:grid-cols-3">
-		{#each CLASSES as item (item.slug)}
-			<a
-				href={`/${item.slug}`}
-				class="group flex min-w-0 flex-col justify-between gap-4 rounded-xl border border-slate-700 bg-slate-800 p-5 transition-all hover:border-slate-500 hover:bg-slate-800/80 hover:shadow-xl sm:p-6"
-			>
-				<div class="flex items-center gap-3">
-					<h2 class="min-w-0 text-xl font-bold leading-snug text-white break-words sm:text-2xl">
-						{item.name}
-					</h2>
-				</div>
-
-				<div
-					class="flex items-center justify-between gap-3 border-t border-slate-700/60 pt-4 text-sm font-semibold text-slate-300 transition-colors group-hover:text-white"
-				>
-					<span>Tananyagok</span>
-					<span class="shrink-0 transition-transform group-hover:translate-x-1">Megnyitás →</span>
-				</div>
-			</a>
-		{/each}
+	<!-- ÉVFOLYAMOK: a fő művelet, a papír alapon, forgó modellekkel. -->
+	<section class="home-index" aria-label="Évfolyamok">
+		<div class="home-index-inner">
+			<ul class="home-list">
+				{#each CLASSES as item (item.slug)}
+					{@const model = CLASS_MODELS[item.slug] ?? null}
+					<li>
+						<a href={`/${item.slug}`} class="home-row">
+							<span class="home-row-model">
+								<ModelSpin slug={item.slug} kind={model} />
+							</span>
+							<span class="home-row-name">{item.name}</span>
+							<span class="home-row-arrow" aria-hidden="true">→</span>
+						</a>
+					</li>
+				{/each}
+			</ul>
+		</div>
 	</section>
 </div>

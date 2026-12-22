@@ -33,39 +33,22 @@
 	<meta name="robots" content="noindex, nofollow" />
 </svelte:head>
 
-<section class="mx-auto flex w-full max-w-2xl flex-col gap-5 py-6 sm:py-10">
-	<div class="rounded-xl border border-slate-700 bg-slate-800 p-6 sm:p-8">
-		<span
-			class="mb-3 inline-block rounded-full border border-slate-700 bg-slate-900 px-3 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-slate-300 sm:text-xs"
-		>
-			{status}
-		</span>
+<section class="error">
+	<p class="error-status">{status}</p>
 
-		<h1 class="text-2xl font-extrabold leading-tight text-white sm:text-3xl">{heading}</h1>
+	<h1 class="error-title">{heading}</h1>
 
-		<p class="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">{description}</p>
+	<p class="error-text">{description}</p>
 
-		{#if detail}
-			<p class="mt-2 text-xs text-slate-400 sm:text-sm">{detail}</p>
+	{#if detail}
+		<p class="error-detail">{detail}</p>
+	{/if}
+
+	<div class="error-actions">
+		{#if isUnavailable}
+			<button type="button" onclick={retry} class="btn-accent">↻ Újrapróbálom</button>
 		{/if}
 
-		<div class="mt-6 flex flex-col gap-2 sm:flex-row">
-			{#if isUnavailable}
-				<button
-					type="button"
-					onclick={retry}
-					class="min-h-11 rounded-lg bg-slate-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-500"
-				>
-					↻ Újrapróbálom
-				</button>
-			{/if}
-
-			<a
-				href="/"
-				class="flex min-h-11 items-center justify-center rounded-lg border border-slate-500 px-5 py-2.5 text-center text-sm font-semibold text-slate-200 transition-colors hover:border-slate-400 hover:text-white"
-			>
-				Kezdőlap
-			</a>
-		</div>
+		<a href="/" class="link-quiet">Kezdőlap</a>
 	</div>
 </section>

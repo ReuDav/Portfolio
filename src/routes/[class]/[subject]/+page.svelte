@@ -13,15 +13,12 @@
 
 <Seo title={`${subject.name} – ${classData.name}`} description={subject.description} />
 
-<div class="flex flex-col gap-6 sm:gap-8">
-	<a
-		href={`/${classData.slug}`}
-		class="inline-flex w-fit items-center gap-2 text-sm font-semibold text-slate-400 transition-colors hover:text-white"
-	>
+<div class="page">
+	<a href={`/${classData.slug}`} class="crumb">
 		<span aria-hidden="true">←</span> {classData.name}
 	</a>
 
-	<PageHeader badge={classData.name} title={subject.name} subtitle={subject.description} />
+	<PageHeader title={subject.name} subtitle={subject.description} />
 
 	{#if subject.documents?.length > 0}
 		<DocViewer documents={subject.documents} />

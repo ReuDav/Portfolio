@@ -21,8 +21,8 @@
 
 <Seo title={classData.name} description={classData.subtitle} />
 
-<div class="flex flex-col gap-6 sm:gap-8">
-	<PageHeader badge={classData.name} title={classData.title} subtitle={classData.subtitle} />
+<div class="page">
+	<PageHeader title={classData.title} subtitle={classData.subtitle} />
 
 	<!-- A tantárgyak és az osztályszintű dokumentumok egymás mellett is megjelennek. -->
 	{#if hasSubjects}
