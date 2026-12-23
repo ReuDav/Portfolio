@@ -184,7 +184,8 @@
 	--bg: #f3eee4;
 	--fg: #191512;
 	--muted: #5b5249;
-	--faint: #7a7168;
+	/* 5,22:1 a háttéren (WCAG AA); a régi #7a7168 csak 4,14:1 volt. */
+	--faint: #6c6156;
 	--line: rgb(25 21 18 / 0.14);
 	--line-strong: rgb(25 21 18 / 0.12);
 
@@ -696,7 +697,6 @@
 	font-size: 0.75rem;
 	font-weight: 500;
 	font-variant-numeric: tabular-nums;
-	opacity: 0.8;
 }
 
 @media (prefers-reduced-motion: reduce) {
