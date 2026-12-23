@@ -135,11 +135,12 @@ export function sizeLabel(size) {
 		return '';
 	}
 
+	// Magyar tizedesvessző, és nem törő szóköz a szám és a mértékegység között.
 	if (bytes >= MB) {
-		return `${(bytes / MB).toFixed(1)} MB`;
+		return `${(bytes / MB).toFixed(1).replace('.', ',')}\u00a0MB`;
 	}
 
-	return `${Math.max(1, Math.round(bytes / KB))} KB`;
+	return `${Math.max(1, Math.round(bytes / KB))}\u00a0KB`;
 }
 
 /**

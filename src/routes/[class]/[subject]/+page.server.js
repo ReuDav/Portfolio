@@ -1,6 +1,7 @@
 import { error } from '@sveltejs/kit';
 import { fetchClass } from '#lib/api.js';
 import { isClassSlug } from '#lib/classes.js';
+import { withDocumentSizes } from '#lib/doc-sizes.js';
 
 export async function load({ fetch, params }) {
 	// Teljesen ismeretlen cím: nincs részlet, mert nem tudjuk, mit keresett.
@@ -26,5 +27,9 @@ export async function load({ fetch, params }) {
 		error(404, 'Az oldal nem található', { detail: 'Ismeretlen tantárgy' });
 	}
 
-	return { classData, subject };
+	// A tantárgy anyagainak méretét a valódi fájlokból kérjük le
+	// (az API size mezője hiányos vagy elavult lehet).
+	const documents = await withDocumentSizes(fetch, subject.documents);
+
+	return { classData, subject: { ...subject, documents } };
 }

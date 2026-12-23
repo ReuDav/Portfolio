@@ -1,6 +1,7 @@
 import { error } from '@sveltejs/kit';
 import { fetchClass } from '#lib/api.js';
 import { isClassSlug } from '#lib/classes.js';
+import { withDocumentSizes } from '#lib/doc-sizes.js';
 
 export async function load({ fetch, params }) {
 	// Teljesen ismeretlen cím: nincs részlet, mert nem tudjuk, mit keresett.
@@ -18,5 +19,9 @@ export async function load({ fetch, params }) {
 		error(503, 'A tananyagok jelenleg nem érhetők el');
 	}
 
-	return { classData: result.data };
+	// Az osztályszintű anyagok méretét a valódi fájlokból kérjük le
+	// (az API size mezője hiányos vagy elavult lehet).
+	const documents = await withDocumentSizes(fetch, result.data.documents);
+
+	return { classData: { ...result.data, documents } };
 }
