@@ -35,7 +35,7 @@
 					<li>
 						<a href={`/${item.slug}`} class="home-row">
 							<span class="home-row-model">
-								<ModelSpin slug={item.slug} kind={model} />
+								<ModelSpin kind={model} />
 							</span>
 							<span class="home-row-name">{item.name}</span>
 							<span class="home-row-arrow" aria-hidden="true">→</span>

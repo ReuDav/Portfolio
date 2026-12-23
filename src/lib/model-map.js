@@ -20,9 +20,3 @@ export const CLASS_MODELS = {
 export const SUBJECT_MODELS = {
 	digitalis_kultura: 'computer'
 };
-
-/** A modell nevét adja az évfolyam vagy a tantárgy slugjából. */
-/** @param {string} slug */
-export function modelFor(slug) {
-	return CLASS_MODELS[slug] ?? SUBJECT_MODELS[slug] ?? null;
-}

@@ -3,7 +3,7 @@
 	 * Egy dokumentum a bal oldali listában: típus, cím, felirat, műveletek.
 	 * @type {{
 	 *   doc: any,
-	 *   info: { label: string, kind: string, title: string, badgeClass: string },
+	 *   info: { label: string, kind: string, title: string },
 	 *   size: string,
 	 *   isSelected: boolean,
 	 *   onSelect: (doc: any) => void

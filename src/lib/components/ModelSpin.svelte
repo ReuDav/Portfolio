@@ -1,8 +1,8 @@
 <script>
 	import { onMount } from 'svelte';
 
-	/** @type {{ slug: string, kind?: string | null }} */
-	let { slug, kind = null } = $props();
+	/** @type {{ kind?: string | null }} */
+	let { kind = null } = $props();
 
 	/** @type {HTMLCanvasElement | undefined} */
 	let canvas = $state();
@@ -51,7 +51,7 @@
 		// rövid várakozás után) töltődik be, így az első megjelenítést nem
 		// lassítja. A modell dekoráció, az oldal nélküle is teljes.
 		const FALLBACK_DELAY = 4000;
-		const INTENT_EVENTS = ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'];
+		const INTENT_EVENTS = ['pointermove', 'pointerdown', 'keydown', 'wheel', 'scroll'];
 
 		let delayId = 0;
 		let started = false;
@@ -111,7 +111,5 @@
 		width="176"
 		height="176"
 		aria-hidden="true"
-		data-model={kind}
-		data-slug={slug}
 	></canvas>
 {/if}

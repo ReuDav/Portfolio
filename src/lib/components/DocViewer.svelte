@@ -1,6 +1,7 @@
 <script>
 	import DocCard from '#lib/components/DocCard.svelte';
 	import DocPanel from '#lib/components/DocPanel.svelte';
+	import PptxViewer from '#lib/components/PptxViewer.svelte';
 	import { documentView, kindIcon } from '#lib/documents.js';
 
 	/** @type {{ documents?: any[] }} */
@@ -25,15 +26,17 @@
 		ppt: rows.filter((row) => row.info.kind === 'ppt').length
 	});
 
-	// A szűrő csak akkor jelenik meg, ha van mit szűrni: PDF és PowerPoint is van.
-	const canFilter = $derived(counts.pdf > 0 && counts.ppt > 0);
-
 	const filteredRows = $derived(
 		filter === 'all' ? rows : rows.filter((row) => row.info.kind === filter)
 	);
 
 	const selected = $derived(
 		filteredRows.find((row) => row.doc.slug === selectedSlug) ?? filteredRows[0] ?? null
+	);
+
+	// PDF-et a böngésző, PPTX-et a saját nézegető mutatja. A régi .ppt kimarad.
+	const canEmbed = $derived(
+		selected !== null && (selected.info.kind === 'pdf' || selected.info.label === 'PPTX')
 	);
 
 	const FILTERS = /** @type {const} */ ([
@@ -64,7 +67,8 @@
 		<section>
 			<h2 class="viewer-heading">Elérhető tananyagok ({filteredRows.length})</h2>
 
-			{#if canFilter}
+			<!-- A szűrő csak akkor jelenik meg, ha PDF és PowerPoint is van. -->
+			{#if counts.pdf > 0 && counts.ppt > 0}
 				<div class="doc-filter" role="group" aria-label="Szűrés fájltípus szerint">
 					{#each FILTERS as item (item.value)}
 						<button
@@ -114,17 +118,21 @@
 				</div>
 
 				<div class="viewer-stage">
-					{#if selected && selected.info.kind === 'pdf' && embedRequested}
-						<iframe
-							src={selected.doc.url}
-							title={selected.doc.title}
-							class="h-full w-full border-none"
-						></iframe>
-					{:else if selected && selected.info.kind === 'pdf'}
+					{#if selected && canEmbed && embedRequested}
+						{#if selected.info.kind === 'pdf'}
+							<iframe
+								src={selected.doc.url}
+								title={selected.doc.title}
+								class="h-full w-full border-none"
+							></iframe>
+						{:else}
+							<PptxViewer url={selected.doc.url} />
+						{/if}
+					{:else if selected && canEmbed}
 						<DocPanel
-							icon="📄"
+							icon={kindIcon(selected.info.kind)}
 							title={selected.doc.title}
-							text="A nézegető kattintásra tölti be a PDF-et, így az oldal azonnal használható marad."
+							text="A nézegető kattintásra tölti be a fájlt, így az oldal azonnal használható marad."
 						>
 							<button
 								type="button"

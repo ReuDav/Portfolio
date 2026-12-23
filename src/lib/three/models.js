@@ -29,14 +29,6 @@ const COLORS = {
 };
 
 /**
- * @param {number} color
- * @param {Partial<THREE.MeshStandardMaterialParameters>} [options]
- */
-function material(color, options = {}) {
-	return new THREE.MeshStandardMaterial({ color, roughness: 0.38, metalness: 0.18, ...options });
-}
-
-/**
  * @param {THREE.BufferGeometry} geometry
  * @param {number} color
  * @param {number[]} [pos]
@@ -44,7 +36,10 @@ function material(color, options = {}) {
  * @returns {THREE.Mesh}
  */
 function mesh(geometry, color, pos = [0, 0, 0], options = {}) {
-	const m = new THREE.Mesh(geometry, material(color, options));
+	const m = new THREE.Mesh(
+		geometry,
+		new THREE.MeshStandardMaterial({ color, roughness: 0.38, metalness: 0.18, ...options })
+	);
 	m.position.set(pos[0], pos[1], pos[2]);
 	return m;
 }

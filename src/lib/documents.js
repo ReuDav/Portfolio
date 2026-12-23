@@ -7,20 +7,20 @@
  */
 
 /**
- * @typedef {{ label: string, kind: string, title: string, badgeClass: string }} DocType
+ * @typedef {{ label: string, kind: string, title: string }} DocType
  */
 
 /** @type {Record<string, DocType>} */
 const DOC_TYPES = {
-	pdf: { label: 'PDF', kind: 'pdf', title: 'PDF-dokumentum', badgeClass: 'bg-red-700' },
-	ppt: { label: 'PPT', kind: 'ppt', title: 'PowerPoint prezentáció', badgeClass: 'bg-amber-700' },
-	pptx: { label: 'PPTX', kind: 'ppt', title: 'PowerPoint prezentáció', badgeClass: 'bg-amber-700' },
-	doc: { label: 'DOC', kind: 'doc', title: 'Word-dokumentum', badgeClass: 'bg-blue-700' },
-	docx: { label: 'DOCX', kind: 'doc', title: 'Word-dokumentum', badgeClass: 'bg-blue-700' },
-	rtf: { label: 'RTF', kind: 'doc', title: 'Szöveges dokumentum', badgeClass: 'bg-blue-700' },
-	xls: { label: 'XLS', kind: 'sheet', title: 'Excel-munkafüzet', badgeClass: 'bg-emerald-700' },
-	xlsx: { label: 'XLSX', kind: 'sheet', title: 'Excel-munkafüzet', badgeClass: 'bg-emerald-700' },
-	txt: { label: 'TXT', kind: 'text', title: 'Szöveges fájl', badgeClass: 'bg-slate-600' }
+	pdf: { label: 'PDF', kind: 'pdf', title: 'PDF-dokumentum' },
+	ppt: { label: 'PPT', kind: 'ppt', title: 'PowerPoint prezentáció' },
+	pptx: { label: 'PPTX', kind: 'ppt', title: 'PowerPoint prezentáció' },
+	doc: { label: 'DOC', kind: 'doc', title: 'Word-dokumentum' },
+	docx: { label: 'DOCX', kind: 'doc', title: 'Word-dokumentum' },
+	rtf: { label: 'RTF', kind: 'doc', title: 'Szöveges dokumentum' },
+	xls: { label: 'XLS', kind: 'sheet', title: 'Excel-munkafüzet' },
+	xlsx: { label: 'XLSX', kind: 'sheet', title: 'Excel-munkafüzet' },
+	txt: { label: 'TXT', kind: 'text', title: 'Szöveges fájl' }
 };
 
 /**
@@ -35,7 +35,7 @@ const DB_TYPE_MAP = {
 };
 
 /** @type {DocType} */
-const OTHER_TYPE = { label: 'FÁJL', kind: 'other', title: 'Dokumentum', badgeClass: 'bg-slate-600' };
+const OTHER_TYPE = { label: 'FÁJL', kind: 'other', title: 'Dokumentum' };
 
 /** @type {Record<string, string>} */
 const KIND_ICONS = {
@@ -79,7 +79,7 @@ const KB = 1024;
 const MB = 1024 * 1024;
 
 /**
- * A dokumentum megjelenítési adatai (jelvény, típusfelirat, szín).
+ * A dokumentum megjelenítési adatai (jelvény és típusfelirat).
  * @param {any} doc
  * @returns {DocType}
  */

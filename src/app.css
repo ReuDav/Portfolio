@@ -768,11 +768,6 @@
 	--kind-bg: #065f46;
 }
 
-.doc-kind-text,
-.doc-kind-other {
-	--kind-bg: #4b5563;
-}
-
 .doc-title {
 	font-size: 1.0625rem;
 	font-weight: 600;

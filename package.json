@@ -29,6 +29,7 @@
 		"#lib/*": "./src/lib/*"
 	},
 	"dependencies": {
+		"@meshesha/pptxjs": "^2.0.0",
 		"@vercel/analytics": "^2.0.1",
 		"three": "^0.188.0",
 		"vercel": "^66.2.0"

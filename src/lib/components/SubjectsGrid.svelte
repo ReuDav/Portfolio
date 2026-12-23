@@ -16,7 +16,7 @@
 				<span class="index-row-main">
 					{#if model}
 						<span class="index-row-model">
-							<ModelSpin slug={subject.slug} kind={model} />
+							<ModelSpin kind={model} />
 						</span>
 					{/if}
 					<span class="index-row-name">{subject.name}</span>
